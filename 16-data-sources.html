@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Sources &amp; APIs | Nonprofit Fraud Investigation Framework</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 2rem 1.2rem;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.85rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; padding-bottom: 0.3rem; border-bottom: 1px solid #2a2a3e; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 900px; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #f0f4f8; text-align: left; padding: 0.6rem 0.8rem; border-bottom: 2px solid #dee2e6; font-size: 0.8rem; }
+  td { padding: 0.5rem 0.8rem; border-bottom: 1px solid #eee; vertical-align: top; }
+  tr:hover td { background: #fafbfc; }
+  .api-block { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 1rem; margin: 0.8rem 0; font-family: monospace; font-size: 0.82rem; overflow-x: auto; }
+  .api-block .method { color: #2c5282; font-weight: 700; }
+  .api-block .url { color: #333; }
+  .api-block .desc { font-family: 'Charter', serif; color: #555; margin-top: 0.3rem; font-size: 0.85rem; }
+  .source-section { margin-top: 2.5rem; }
+  .source-section h3 { border-bottom: 1px solid #dee2e6; padding-bottom: 0.4rem; }
+  .badge { display: inline-block; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 3px; font-weight: 600; margin-left: 0.3rem; }
+  .badge-free { background: #d4edda; color: #155724; }
+  .badge-paid { background: #fff3cd; color: #856404; }
+  .badge-key { background: #cce5ff; color: #004085; }
+  .badge-nokey { background: #d4edda; color: #155724; }
+  .gap-item { background: #fff5f5; border-left: 3px solid #c53030; padding: 0.6rem 1rem; margin: 0.5rem 0; font-size: 0.9rem; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } }
+  @media (max-width: 900px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Fraud Investigation Framework</h2>
+  <div class="nav-section">Part I: Financial Forensics</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+  <div class="nav-section">Part II: Legal &amp; Regulatory</div>
+  <a href="06-regulatory-framework.html">6. Regulatory Framework</a>
+  <a href="07-enforcement-mechanisms.html">7. Enforcement Mechanisms</a>
+  <a href="08-landmark-cases.html">8. Landmark Cases</a>
+  <a href="09-enforcement-gaps.html">9. Enforcement Gaps</a>
+  <a href="10-investigator-toolkit.html">10. Investigator Toolkit</a>
+  <div class="nav-section">Part III: Evaluation</div>
+  <a href="11-mhees-evaluation.html">11. MHEES Source Evaluation</a>
+  <a href="12-adversarial-review.html">12. Adversarial Review</a>
+  <a href="13-pattern-analysis.html">13. Pattern Analysis</a>
+  <a href="14-scoop-analysis.html">14. Scoop Analysis</a>
+  <div class="nav-section">Part IV: Reference</div>
+  <a href="15-sources.html">15. Sources &amp; Bibliography</a>
+  <a href="16-data-sources.html" class="active">16. Data Sources &amp; APIs</a>
+</nav>
+
+<div class="main-content">
+
+<div class="doc-meta">
+  <h1>Chapter 16: Data Sources &amp; APIs</h1>
+  <p>Memory Hole / Hesitation Media</p>
+  <p>Generated: April 12, 2026 | Version 1.0</p>
+</div>
+
+<p>Comprehensive catalog of structured datasets, APIs, and databases for nonprofit fraud investigation. Each source is rated for access method, cost, and the specific fraud indicators it enables detecting.</p>
+
+<nav>
+  <h3>Contents</h3>
+  <ul>
+    <li><a href="#irs">IRS Data Sources</a></li>
+    <li><a href="#aggregators">Aggregator Platforms</a></li>
+    <li><a href="#grants">Government Grant Data</a></li>
+    <li><a href="#enforcement">Enforcement &amp; Oversight</a></li>
+    <li><a href="#osint">OSINT &amp; Corporate Data</a></li>
+    <li><a href="#state">State-Level Sources</a></li>
+    <li><a href="#apis">API Endpoints</a></li>
+    <li><a href="#gaps">Data Gaps</a></li>
+    <li><a href="#toolkit">Integration with ~/investigator/</a></li>
+  </ul>
+</nav>
+
+<div class="source-section" id="irs">
+<h2>IRS Data Sources</h2>
+
+<table>
+<thead>
+<tr><th>Dataset</th><th>Format</th><th>Coverage</th><th>Access</th><th>Fraud Indicators</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Form 990 Series (XML E-Files)</strong><br><a href="https://www.irs.gov/charities-non-profits/form-990-series-downloads">irs.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>XML</td>
+  <td>2011-present, monthly updates</td>
+  <td>Bulk download</td>
+  <td>Revenue/expense anomalies, compensation ratios, related-party transactions (Schedule L), program vs. fundraising spending, insider transactions</td>
+</tr>
+<tr>
+  <td><strong>EO Business Master File (BMF)</strong><br><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">irs.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>CSV</td>
+  <td>Current, monthly updates</td>
+  <td>Bulk download by state</td>
+  <td>Status changes, subsection type, ruling dates, asset/income thresholds, filing requirements</td>
+</tr>
+<tr>
+  <td><strong>Publication 78 Data</strong><br><a href="https://apps.irs.gov/pub/epostcard/data-download-pub78.zip">irs.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>Pipe-delimited</td>
+  <td>Current, monthly</td>
+  <td>Bulk download</td>
+  <td>Orgs soliciting as deductible but not on Pub 78 (fraudulent solicitation)</td>
+</tr>
+<tr>
+  <td><strong>Auto-Revocation List</strong><br><a href="https://apps.irs.gov/pub/epostcard/data-download-revocation.zip">irs.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>Pipe-delimited</td>
+  <td>Current, monthly</td>
+  <td>Bulk download</td>
+  <td>Orgs continuing to solicit after revocation, shell nonprofits, non-compliant entities</td>
+</tr>
+<tr>
+  <td><strong>990-N e-Postcard Data</strong><br><a href="https://apps.irs.gov/pub/epostcard/data-download-epostcard.zip">irs.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>Pipe-delimited</td>
+  <td>Current, monthly</td>
+  <td>Bulk download</td>
+  <td>Small orgs claiming large revenue elsewhere, filing inconsistencies</td>
+</tr>
+<tr>
+  <td><strong>SOI Annual Extract</strong><br><a href="https://www.irs.gov/statistics/soi-tax-stats-annual-extract-of-tax-exempt-organization-financial-data">irs.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>CSV/Excel</td>
+  <td>Calendar Year 2024 (latest)</td>
+  <td>Bulk download</td>
+  <td>Sector-wide benchmarking, outlier identification</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Already in toolkit:</strong> SOI 2024 extract and BMF for all 50 states downloaded to <code>~/investigator/data/irs/</code>.</p>
+</div>
+
+<div class="source-section" id="aggregators">
+<h2>Aggregator Platforms</h2>
+
+<table>
+<thead>
+<tr><th>Platform</th><th>Coverage</th><th>Access</th><th>Fraud Detection Value</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>ProPublica Nonprofit Explorer</strong><br><a href="https://projects.propublica.org/nonprofits/">propublica.org</a> <span class="badge badge-free">FREE</span> <span class="badge badge-nokey">NO KEY</span></td>
+  <td>1.8M+ orgs, all e-filed 990s</td>
+  <td>JSON API v2 + web</td>
+  <td>Revenue trends, expense ratios, officer compensation, filing gaps. 40-120 financial fields per filing. Flags for material noncompliance, material weakness, significant asset diversions.</td>
+</tr>
+<tr>
+  <td><strong>GivingTuesday 990 Data Lake</strong><br><a href="https://990data.givingtuesday.org/">givingtuesday.org</a> <span class="badge badge-free">FREE</span></td>
+  <td>All years, raw XML + curated CSVs</td>
+  <td>AWS S3, CLI, browser, API</td>
+  <td>Full 990/990-PF/990-EZ analysis, grant flows, personnel compensation, mission-financial mismatches. Curated datamarts reduce preprocessing.</td>
+</tr>
+<tr>
+  <td><strong>Candid / GuideStar</strong><br><a href="https://www.guidestar.org/">guidestar.org</a> <span class="badge badge-paid">PAID API</span></td>
+  <td>1.8M+ orgs, daily updates</td>
+  <td>API (paid), web (free basic)</td>
+  <td>Financial trends, governance flags, IRS compliance validation, DEI data</td>
+</tr>
+<tr>
+  <td><strong>Charity Navigator</strong><br><a href="https://www.charitynavigator.org/">charitynavigator.org</a> <span class="badge badge-free">FREE</span> <span class="badge badge-key">KEY REQ</span></td>
+  <td>~225K rated orgs</td>
+  <td>JSON API (registration)</td>
+  <td>Accountability scores, financial health, governance benchmarks</td>
+</tr>
+<tr>
+  <td><strong>CharityWatch</strong><br><a href="https://www.charitywatch.org/">charitywatch.org</a> <span class="badge badge-free">FREE</span></td>
+  <td>~500 major charities</td>
+  <td>Web only</td>
+  <td>Program spending ratios, fundraising efficiency, executive compensation. Deep-dive analysis; does not accept nonprofit self-reporting.</td>
+</tr>
+<tr>
+  <td><strong>NCCS Core Files</strong><br><a href="https://urbaninstitute.github.io/nccs/">urban.org</a> <span class="badge badge-free">FREE</span></td>
+  <td>30+ years longitudinal</td>
+  <td>Web download</td>
+  <td>Longitudinal financial trends, sector benchmarks, multi-year outlier detection</td>
+</tr>
+<tr>
+  <td><strong>Nonprofit Open Data Collective Concordance</strong><br><a href="https://github.com/Nonprofit-Open-Data-Collective/irs-efile-master-concordance-file">GitHub</a> <span class="badge badge-free">FREE</span></td>
+  <td>10,000+ XML xpaths mapped</td>
+  <td>GitHub download</td>
+  <td>Essential infrastructure for parsing raw IRS XML into structured databases across all 990 form versions. Not a dataset itself.</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Already in toolkit:</strong> ProPublica API adapter fully built at <code>~/investigator/sources/propublica.py</code> with auto-flagging for high_overhead, high_exec_comp, revenue_decline, high_fundraising_cost.</p>
+</div>
+
+<div class="source-section" id="grants">
+<h2>Government Grant Data</h2>
+
+<table>
+<thead>
+<tr><th>Dataset</th><th>Coverage</th><th>Access</th><th>Fraud Detection Value</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>USASpending.gov</strong><br><a href="https://www.usaspending.gov/">usaspending.gov</a> <span class="badge badge-free">FREE</span> <span class="badge badge-nokey">NO KEY</span></td>
+  <td>FY2008-present, subaward-level</td>
+  <td>CSV download + JSON API v2</td>
+  <td>Grant amounts vs. 990-reported revenue (reconciliation), duplicate awards, geographic anomalies, subaward chains</td>
+</tr>
+<tr>
+  <td><strong>SAM.gov Exclusions</strong><br><a href="https://sam.gov/content/exclusions">sam.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>Current</td>
+  <td>Web search + bulk extract</td>
+  <td>Debarred/suspended entities still receiving grants, cross-reference with 990 officers</td>
+</tr>
+<tr>
+  <td><strong>Federal Audit Clearinghouse (FAC)</strong><br><a href="https://facweb.census.gov/">census.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>FY2015+ on ProPublica</td>
+  <td>Web search, bulk</td>
+  <td>Single Audit findings for orgs spending $750K+ in federal grants. Direct evidence of material weakness, questioned costs, compliance failures.</td>
+</tr>
+<tr>
+  <td><strong>CLASP DOGE Tracker</strong><br><a href="https://www.clasp.org/doge-tracker/">clasp.org</a> <span class="badge badge-free">FREE</span></td>
+  <td>2025-2026</td>
+  <td>Interactive web</td>
+  <td>Nonprofits losing federal funding (operational stress correlating with irregularities)</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Already in toolkit:</strong> USASpending source adapter at <code>~/investigator/sources/usaspending.py</code>. FAC integration planned but not yet built.</p>
+</div>
+
+<div class="source-section" id="enforcement">
+<h2>Enforcement &amp; Oversight</h2>
+
+<table>
+<thead>
+<tr><th>Source</th><th>What It Contains</th><th>Access</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Oversight.gov</strong><br><a href="https://www.oversight.gov/reports/grant-fraud">oversight.gov</a></td>
+  <td>Inspector General reports on grant fraud across all federal agencies</td>
+  <td>Searchable database, free</td>
+</tr>
+<tr>
+  <td><strong>IRS TEOS</strong><br><a href="https://apps.irs.gov/app/eos/">irs.gov/eos</a></td>
+  <td>Tax Exempt Organization Search: determination letters, status, filing history</td>
+  <td>Web search only (no API), free</td>
+</tr>
+<tr>
+  <td><strong>IRS Form 13909</strong><br><a href="https://www.irs.gov/charities-non-profits/irs-complaint-process-tax-exempt-organizations">irs.gov</a></td>
+  <td>Tax-Exempt Organization Complaint (referral mechanism)</td>
+  <td>PDF form, free</td>
+</tr>
+<tr>
+  <td><strong>FARA Database</strong><br><a href="https://www.justice.gov/nsd-fara">justice.gov</a></td>
+  <td>Foreign Agent Registration Act filings</td>
+  <td>Searchable web, free</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="source-section" id="osint">
+<h2>OSINT &amp; Corporate Data</h2>
+
+<table>
+<thead>
+<tr><th>Source</th><th>Coverage</th><th>Access</th><th>Value for Nonprofit Investigation</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>OpenCorporates</strong><br><a href="https://opencorporates.com/">opencorporates.com</a> <span class="badge badge-free">FREE (journalists)</span></td>
+  <td>200M+ entities, 170+ jurisdictions</td>
+  <td>JSON API</td>
+  <td>Cross-reference nonprofit officers with for-profit entities. Shell company detection. Conflict of interest identification.</td>
+</tr>
+<tr>
+  <td><strong>OpenSanctions</strong><br><a href="https://www.opensanctions.org/">opensanctions.org</a> <span class="badge badge-free">FREE</span></td>
+  <td>328 global sources</td>
+  <td>API + bulk download</td>
+  <td>Sanctioned individuals on nonprofit boards, PEP connections, criminal interest entities</td>
+</tr>
+<tr>
+  <td><strong>OpenSecrets</strong><br><a href="https://www.opensecrets.org/">opensecrets.org</a> <span class="badge badge-free">FREE</span></td>
+  <td>30+ years</td>
+  <td>CSV bulk + API</td>
+  <td>Nonprofit lobbying expenditures, political spending by 501(c)(4)s, dark money flows</td>
+</tr>
+<tr>
+  <td><strong>CourtListener / RECAP</strong><br><a href="https://www.courtlistener.com/">courtlistener.com</a> <span class="badge badge-free">FREE</span></td>
+  <td>Federal courts</td>
+  <td>API + web search</td>
+  <td>Litigation history of nonprofits and officers, enforcement actions, settlement agreements</td>
+</tr>
+<tr>
+  <td><strong>SEC EDGAR</strong><br><a href="https://www.sec.gov/edgar/">sec.gov</a> <span class="badge badge-free">FREE</span></td>
+  <td>All SEC filings</td>
+  <td>EDGAR full-text search, API</td>
+  <td>Nonprofit-connected entities with SEC filings, D-form fundraising, investment fund disclosures</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Already in toolkit:</strong> OpenSanctions, SEC EDGAR, OpenFEC, USASpending, CourtListener, ProPublica, and Aleph/OCCRP adapters built at <code>~/investigator/sources/</code>.</p>
+</div>
+
+<div class="source-section" id="state">
+<h2>State-Level Sources</h2>
+
+<p>State AG charity registration databases are fragmented across 50 states with no unified search. The most useful:</p>
+
+<table>
+<thead>
+<tr><th>State</th><th>Portal</th><th>Searchability</th></tr>
+</thead>
+<tbody>
+<tr><td>California</td><td><a href="https://oag.ca.gov/charities">oag.ca.gov/charities</a></td><td>Good. RRF-1 annual filings, raffle reports, complaint database</td></tr>
+<tr><td>New York</td><td><a href="https://www.charitiesnys.com/RegistrySearch/search_charities.jsp">charitiesnys.com</a></td><td>Good. Registration status, annual report filings</td></tr>
+<tr><td>Pennsylvania</td><td><a href="https://www.pa.gov/agencies/dos/programs/charities">pa.gov/charities</a></td><td>Moderate. BCO-10 filings, professional solicitor registrations</td></tr>
+<tr><td>Massachusetts</td><td>mass.gov AG Charities</td><td>Good. Active enforcement, searchable filings</td></tr>
+<tr><td>Illinois</td><td>illinoisattorneygeneral.gov</td><td>Moderate. Dedicated charity bureau</td></tr>
+</tbody>
+</table>
+
+<p><strong>Coverage gap:</strong> NASCO's Unified Registration Statement covers ~36 states but has not been updated in over a decade. No single source aggregates all state charity filings.</p>
+</div>
+
+<div class="source-section" id="apis">
+<h2>Key API Endpoints</h2>
+
+<h3>ProPublica Nonprofit Explorer v2</h3>
+
+<div class="api-block">
+  <span class="method">GET</span> <span class="url">https://projects.propublica.org/nonprofits/api/v2/search.json?q={query}&amp;state[id]={ST}&amp;ntee[id]={code}&amp;c_code[id]={subsection}&amp;page={n}</span>
+  <div class="desc">Search orgs by name, state, NTEE code, or 501(c) subsection. 25 results/page (zero-indexed). Advanced: "exact phrases", +required, -excluded.</div>
+</div>
+
+<div class="api-block">
+  <span class="method">GET</span> <span class="url">https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json</span>
+  <div class="desc">Full org profile + all filings with 40-120 financial fields. Returns filings_with_data (extracted financials) and filings_without_data (period/PDF/form type). No auth required.</div>
+</div>
+
+<h3>USASpending.gov v2</h3>
+
+<div class="api-block">
+  <span class="method">POST</span> <span class="url">https://api.usaspending.gov/api/v2/search/spending_by_award/</span>
+  <div class="desc">Search federal awards by recipient, agency, geography. Supports subawards. No API key required.</div>
+</div>
+
+<div class="api-block">
+  <span class="method">POST</span> <span class="url">https://api.usaspending.gov/api/v2/download/awards/</span>
+  <div class="desc">Generate bulk CSV download of filtered award data for offline analysis.</div>
+</div>
+
+<h3>OpenCorporates</h3>
+
+<div class="api-block">
+  <span class="method">GET</span> <span class="url">https://api.opencorporates.com/v0.4/companies/search?q={query}</span>
+  <div class="desc">Search company records with officers, filings, jurisdiction. Free for journalists.</div>
+</div>
+
+<div class="api-block">
+  <span class="method">GET</span> <span class="url">https://api.opencorporates.com/v0.4/officers/search?q={name}</span>
+  <div class="desc">Search officer/director records across jurisdictions. Essential for conflict-of-interest mapping.</div>
+</div>
+
+<h3>SAM.gov Entity API</h3>
+
+<div class="api-block">
+  <span class="method">GET</span> <span class="url">https://api.sam.gov/entity-information/v3/entities?api_key={key}&amp;ueiSAM={uei}</span>
+  <div class="desc">Entity registration and exclusion status. API key required (free registration).</div>
+</div>
+</div>
+
+<div class="source-section" id="gaps">
+<h2>Data Gaps</h2>
+
+<div class="gap-item"><strong>No unified state charity database.</strong> Each state maintains its own system with different fields, formats, and search capabilities. Comprehensive investigation requires querying up to 41 separate databases.</div>
+
+<div class="gap-item"><strong>Schedule B donor data not publicly accessible.</strong> Redacted from public 990 copies per IRS rules and the AFP v. Bonta (2021) Supreme Court ruling. Only 990-PF filers and 527 political orgs have public donor lists.</div>
+
+<div class="gap-item"><strong>No centralized nonprofit fraud conviction database.</strong> No structured dataset maps EINs to fraud actions, settlements, or criminal convictions.</div>
+
+<div class="gap-item"><strong>Subaward/subgrant tracking incomplete.</strong> USASpending captures prime awards, but pass-through grants from one nonprofit to another are poorly tracked at the federal level.</div>
+
+<div class="gap-item"><strong>Real-time filing data does not exist.</strong> IRS bulk data lags by weeks to months. No notification system for new 990 filings.</div>
+
+<div class="gap-item"><strong>Schedule L and Schedule R require XML parsing.</strong> Transactions with Interested Persons and Related Organizations data is embedded in XML and not easily searchable without the Concordance File.</div>
+
+<div class="gap-item"><strong>IRS examination data is not public.</strong> The IRS does not publish which organizations have been examined, what findings resulted, or what penalties were assessed (beyond revocations).</div>
+
+<div class="gap-item"><strong>Nonprofit property holdings not centralized.</strong> Each county maintains its own assessor database; no national aggregator of nonprofit-owned real estate exists.</div>
+</div>
+
+<div class="source-section" id="toolkit">
+<h2>Integration with ~/investigator/</h2>
+
+<p>The existing OSINT investigator toolkit at <code>~/investigator/</code> already integrates several of these sources. Current state and recommended additions:</p>
+
+<table>
+<thead>
+<tr><th>Source</th><th>Status</th><th>Priority</th></tr>
+</thead>
+<tbody>
+<tr><td>ProPublica Nonprofit Explorer</td><td style="color: green;">Built</td><td>-</td></tr>
+<tr><td>IRS SOI / BMF bulk data</td><td style="color: green;">Downloaded</td><td>-</td></tr>
+<tr><td>OpenSanctions</td><td style="color: green;">Built</td><td>-</td></tr>
+<tr><td>SEC EDGAR</td><td style="color: green;">Built</td><td>-</td></tr>
+<tr><td>OpenFEC</td><td style="color: green;">Built</td><td>-</td></tr>
+<tr><td>USASpending</td><td style="color: green;">Built</td><td>-</td></tr>
+<tr><td>CourtListener</td><td style="color: green;">Built</td><td>-</td></tr>
+<tr><td>Federal Audit Clearinghouse</td><td style="color: orange;">Planned</td><td>HIGH: direct evidence of material weakness</td></tr>
+<tr><td>OpenCorporates</td><td style="color: red;">Not built</td><td>HIGH: officer-to-company conflict mapping</td></tr>
+<tr><td>SAM.gov Exclusions</td><td style="color: red;">Not built</td><td>MEDIUM: debarment cross-reference</td></tr>
+<tr><td>IRS Auto-Revocation List</td><td style="color: red;">Not built</td><td>MEDIUM: post-revocation solicitation detection</td></tr>
+<tr><td>990 XML Schedule L/R parser</td><td style="color: red;">Not built</td><td>HIGH: related-party transaction detection at scale</td></tr>
+<tr><td>GivingTuesday Data Lake</td><td style="color: red;">Not built</td><td>MEDIUM: alternative bulk data pipeline</td></tr>
+<tr><td>State AG scrapers</td><td style="color: red;">Not built</td><td>LOW: fragmented, per-state effort</td></tr>
+</tbody>
+</table>
+
+<h3>Recommended Pipeline Addition</h3>
+<p><strong>990-to-USASpending Reconciliation:</strong> Compare self-reported government grant revenue on 990 Part VIII against actual USASpending disbursements to the same EIN. Discrepancies between what the government says it paid and what the nonprofit reports receiving are a strong fraud indicator. Both data sources are already in the toolkit.</p>
+</div>
+
+<hr style="margin-top: 3rem;">
+<p style="font-size: 0.8rem; color: #888;">
+  Nonprofit Fraud Investigation Framework | Memory Hole / Hesitation Media | April 12, 2026 | MHEES v0.2 Protocol
+</p>
+
+</div>
+</body>
+</html>

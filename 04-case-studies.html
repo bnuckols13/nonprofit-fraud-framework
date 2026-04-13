@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Studies - Nonprofit Financial Forensics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: #1a1a2e; color: #e0e0e0; padding: 2rem 1.2rem;
+    overflow-y: auto; box-sizing: border-box; z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.9rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 950px; }
+  .case-study {
+    background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+    padding: 2rem; margin: 2rem 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .case-study h3 { margin-top: 0; padding-bottom: 0.5rem; border-bottom: 2px solid #1a1a2e; }
+  .case-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 1rem 0; font-size: 0.9rem; }
+  .case-meta dt { font-weight: 600; color: #666; }
+  .case-meta dd { margin: 0; color: #333; }
+  .indicator-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+  .indicator-table th { background: #e8eaf6; color: #1a1a2e; padding: 0.5rem; text-align: left; }
+  .indicator-table td { padding: 0.5rem; border-bottom: 1px solid #e0e0e0; }
+  .verdict { background: #ffebee; border-left: 4px solid #c62828; padding: 1rem; margin: 1rem 0; font-size: 0.9rem; }
+  .lesson { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 1rem; margin: 1rem 0; font-size: 0.9rem; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } }
+  @media (max-width: 768px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Nonprofit Forensics</h2>
+  <a href="index.html">Overview</a>
+  <div class="nav-section">Framework</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html" class="active">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+  <a href="06-sources.html">6. Sources &amp; Gaps</a>
+  <a href="07-pattern-analysis.html">7. Pattern Analysis</a>
+</nav>
+
+<div class="main-content">
+  <div class="doc-meta">
+    <strong>Chapter 4: Landmark Case Studies</strong><br>
+    Nonprofit Financial Forensics Framework<br>
+    Generated: April 12, 2026 | v1.0
+  </div>
+
+  <h1>Case Study Analysis: Financial Forensics of Major Nonprofit Fraud</h1>
+
+  <nav>
+    <h4>Table of Contents</h4>
+    <ul>
+      <li><a href="#cfa">1. Cancer Fund of America (FTC, 2015)</a></li>
+      <li><a href="#trump">2. Trump Foundation (NY AG, 2018)</a></li>
+      <li><a href="#nra">3. NRA / Wayne LaPierre (NY AG, 2020-2024)</a></li>
+      <li><a href="#wwp">4. Wounded Warrior Project (2016)</a></li>
+      <li><a href="#cai">5. Central Asia Institute / Mortenson (2011)</a></li>
+      <li><a href="#k4k">6. Kars4Kids (Multi-State, 2009-2024)</a></li>
+      <li><a href="#wcf">7. Women's Cancer Fund (FTC, 2024)</a></li>
+      <li><a href="#patterns">Cross-Case Patterns</a></li>
+    </ul>
+  </nav>
+
+  <!-- CASE 1: CANCER FUND OF AMERICA -->
+  <div class="case-study" id="cfa">
+    <h3>1. Cancer Fund of America &amp; Reynolds Cancer Charities</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>FTC + all 50 state AGs + DC</dd>
+      <dt>Year</dt><dd>2015 complaint; 2016 settlement</dd>
+      <dt>Amount</dt><dd>$187 million bilked from donors</dd>
+      <dt>Fraud Types</dt><dd>Fundraising fraud, GIK inflation, shell network, nepotism, program service inflation</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>James T. Reynolds Sr. and family members operated four interrelated sham cancer charities: Cancer Fund of America (CFA), Cancer Support Services (CSS), Children's Cancer Fund of America (CCFOA), and The Breast Cancer Society (BCS). Professional telemarketers solicited donations by telling donors their money would help cancer patients, including children and women with breast cancer. In reality, less than 3% of individual donations went to actual cancer services. The professional fundraisers retained 80%+ of every dollar collected.</p>
+    <p>To conceal the dismal cash-to-program ratio, the organizations falsely reported over $223 million in gifts-in-kind on their 990s and financial statements. They received donated goods (often near-expiration pharmaceuticals and surplus goods of questionable value), assigned inflated wholesale valuations, and counted the full amount as "program expense." This manufactured the appearance that the organizations were larger and more efficient than they were.</p>
+
+    <h4>990 Indicators Present Before Enforcement</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>990 Location</th><th>What It Showed</th></tr></thead>
+      <tbody>
+        <tr><td>Program expense ratio (cash only)</td><td>Part IX</td><td>Below 3% when GIK stripped out</td></tr>
+        <tr><td>Professional fundraising fees</td><td>Schedule G; Part I Line 16a</td><td>Fundraisers retained 80%+ of gross receipts</td></tr>
+        <tr><td>GIK as % of total revenue</td><td>Schedule M; Part I Line 8</td><td>$223M in reported GIK dominated revenue</td></tr>
+        <tr><td>Related organizations</td><td>Schedule R</td><td>Four charities with overlapping Reynolds family governance</td></tr>
+        <tr><td>Officer compensation / nepotism</td><td>Part VII</td><td>Family members across multiple entities receiving compensation</td></tr>
+        <tr><td>Governance failures</td><td>Part VI</td><td>No independent board members; no conflict of interest enforcement</td></tr>
+      </tbody>
+    </table>
+
+    <div class="lesson">
+      <strong>What would have caught it earlier:</strong> A simple two-part test. First, recalculate the program expense ratio using only cash disbursements, excluding all GIK. If the ratio drops below 10%, the GIK is functioning as a cosmetic cover for a fundraising mill. Second, check Schedule G for professional fundraiser retention rates. When solicitors keep 80%+ and the charity relies on inflated GIK to report a passable program ratio, the organization is a sham by construction.
+    </div>
+  </div>
+
+  <!-- CASE 2: TRUMP FOUNDATION -->
+  <div class="case-study" id="trump">
+    <h3>2. Donald J. Trump Foundation</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>New York Attorney General</dd>
+      <dt>Year</dt><dd>2016 cease-and-desist; 2018 dissolution; 2019 court order</dd>
+      <dt>Amount</dt><dd>$2 million in ordered damages; $2.8 million fundraiser coordinated with campaign</dd>
+      <dt>Fraud Types</dt><dd>Self-dealing, political coordination, false 990 attestations</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>The Trump Foundation functioned as Donald Trump's "personal checkbook." Foundation funds settled legal obligations of Trump-controlled businesses, purchased a $10,000 portrait of Trump displayed at a Trump property, paid $11,525 for sports memorabilia and champagne at a charity gala, and most significantly, coordinated a $2.8 million fundraiser with the Trump presidential campaign. The campaign directed how and when the foundation's charitable distributions were made, transforming charitable giving into a campaign activity.</p>
+    <p>For multiple years, Trump signed IRS Form 990 attestations stating under penalty of perjury that the Foundation had not engaged in self-dealing or political activity. The Foundation's own 2015 990 later admitted to prior self-dealing, contradicting years of false attestations.</p>
+
+    <h4>990 Indicators Present Before Enforcement</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>990 Location</th><th>What It Showed</th></tr></thead>
+      <tbody>
+        <tr><td>False Part IV attestations</td><td>Part IV, Lines 25a-b</td><td>Answered "No" to self-dealing questions for years; 2015 990 admitted prior violations</td></tr>
+        <tr><td>Absence of Schedule L</td><td>Schedule L (missing)</td><td>No disclosure of interested-person transactions despite known self-dealing</td></tr>
+        <tr><td>Governance failures</td><td>Part VI</td><td>No independent board; no conflict-of-interest policy enforcement; board never met</td></tr>
+        <tr><td>No staff</td><td>Part V</td><td>Zero employees reported, yet operating as an active grantmaker</td></tr>
+        <tr><td>Contribution pattern</td><td>Part I</td><td>Trump stopped contributing his own money in 2008 but continued signing as president; foundation funded by others' donations</td></tr>
+      </tbody>
+    </table>
+
+    <div class="verdict">
+      <strong>Court finding:</strong> Trump was ordered to pay $2 million in damages. The Foundation was dissolved under judicial supervision. Trump's children (Donald Jr., Eric, Ivanka) were required to undergo mandatory training on nonprofit governance. Trump accepted restrictions on future charitable board service, including an audit requirement.
+    </div>
+
+    <div class="lesson">
+      <strong>What would have caught it earlier:</strong> The Foundation had zero employees, no independent board members, and a president who had stopped contributing his own money. These three facts alone, all visible on the 990, should have triggered IRS EO Examinations scrutiny. The false Part IV attestations (claiming no self-dealing for years before admitting it on the 2015 return) represent perjury on a publicly filed document. Any year-over-year comparison of Part IV answers would have caught the reversal.
+    </div>
+  </div>
+
+  <!-- CASE 3: NRA -->
+  <div class="case-study" id="nra">
+    <h3>3. National Rifle Association / Wayne LaPierre</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>New York Attorney General</dd>
+      <dt>Year</dt><dd>2020 complaint; 2024 trial verdict</dd>
+      <dt>Amount</dt><dd>~$5.4 million in identified damages; $4.35M ordered from LaPierre; $2M from former CFO Phillips</dd>
+      <dt>Fraud Types</dt><dd>Executive compensation abuse, self-dealing, vendor fraud, governance failure</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>Wayne LaPierre, as NRA Executive Vice President, used the organization as a personal financial vehicle for decades. The jury found he violated his fiduciary duties by steering lucrative contracts to friends and relatives, using NRA funds for private flights to the Bahamas with family, helicopter trips to NASCAR races, personal household expenses (mosquito treatment, landscaping), gifts for friends and family, and over $4 million in travel expenses channeled through vendor Ackerman McQueen with minimal documentation.</p>
+    <p>The NRA's relationship with Ackerman McQueen, its longtime advertising and PR firm, was central to the fraud. Ackerman served as a pass-through for personal expenses, provided LaPierre with luxury travel and accommodations, and received compensation that effectively subsidized LaPierre's lifestyle. General Counsel John Frazer and former CFO Wilson "Woody" Phillips were also found liable for breaching their fiduciary duties by failing to provide adequate oversight.</p>
+
+    <h4>990 Indicators Present Before Enforcement</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>990 Location</th><th>What It Showed</th></tr></thead>
+      <tbody>
+        <tr><td>Executive compensation</td><td>Part VII; Schedule J</td><td>LaPierre's reported compensation was already high but underreported true benefits</td></tr>
+        <tr><td>Vendor concentration</td><td>Part IX, Lines 11a-g</td><td>Ackerman McQueen received tens of millions annually in fees; disproportionate single-vendor dependence</td></tr>
+        <tr><td>Travel expenses</td><td>Part IX, Line 17; Schedule J</td><td>$4M+ channeled through vendor for travel with minimal documentation</td></tr>
+        <tr><td>First-class/charter travel</td><td>Schedule J, Part I</td><td>Private flights, helicopter charter disclosed or should have been disclosed</td></tr>
+        <tr><td>Governance weaknesses</td><td>Part VI</td><td>Board captured by LaPierre loyalists; inadequate independent oversight</td></tr>
+        <tr><td>Whistleblower retaliation</td><td>Part VI (policy questions)</td><td>Organization violated state whistleblower protection laws</td></tr>
+      </tbody>
+    </table>
+
+    <div class="verdict">
+      <strong>Jury verdict (Feb 2024):</strong> LaPierre found liable for violating fiduciary duties. Ordered to pay $4.35 million. Former CFO Phillips ordered to pay $2 million. LaPierre received a 10-year ban from the NRA. Court to determine whether to impose an independent compliance monitor and governance reforms.
+    </div>
+
+    <div class="lesson">
+      <strong>What would have caught it earlier:</strong> The single largest red flag was the vendor concentration in Ackerman McQueen, which received a disproportionate share of total expenses for decades. Any investigator examining Part IX would notice one vendor absorbing tens of millions. Cross-referencing Schedule J disclosures (or their absence) with the scale of vendor payments would reveal that personal travel and expenses were being laundered through the vendor relationship. The NRA's 990 also would have shown governance structures that concentrated power in LaPierre without meaningful independent check. A forensic review of the Ackerman McQueen invoices would have exposed the personal expense pass-through within days.
+    </div>
+  </div>
+
+  <!-- CASE 4: WOUNDED WARRIOR PROJECT -->
+  <div class="case-study" id="wwp">
+    <h3>4. Wounded Warrior Project</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>CBS News investigation (no formal enforcement action; internal response)</dd>
+      <dt>Year</dt><dd>2016</dd>
+      <dt>Amount</dt><dd>$26 million on conferences in 2014 alone (up from $1.7M in 2010)</dd>
+      <dt>Fraud Types</dt><dd>Excessive overhead, program service inflation, executive excess</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>Wounded Warrior Project (WWP), one of the largest veterans' charities in the US, spent 40-50% of its budget on overhead while peer veterans' organizations operated at 10-15% overhead. CEO Steven Nardizzi presided over lavish spending: $3 million single conferences for 500 staff members, appearances at meetings on horseback and via rappelling down buildings, first-class travel, and a culture of excess. Conference spending grew from $1.7 million in 2010 to $26 million in 2014, a 15x increase in four years.</p>
+    <p>The critical forensic issue was expense classification. WWP classified many of these conference expenses as "program" rather than "management and general," arguing that staff training and team-building supported program delivery. This classification artificially inflated their program expense ratio, making the organization appear more efficient than it was. CharityWatch disputed WWP's reported program ratio and calculated a significantly lower figure.</p>
+
+    <h4>990 Indicators Present Before Investigation</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>990 Location</th><th>What It Showed</th></tr></thead>
+      <tbody>
+        <tr><td>Conference/meeting expense growth</td><td>Part IX, Line 18 (Conferences/meetings)</td><td>$1.7M to $26M in four years (1,429% increase)</td></tr>
+        <tr><td>Program expense classification</td><td>Part IX, Columns A-C</td><td>Conference costs classified as "Program" inflating the ratio</td></tr>
+        <tr><td>CEO compensation</td><td>Part VII; Schedule J</td><td>CEO compensation well above veterans' charity norms</td></tr>
+        <tr><td>Revenue growth without proportional program expansion</td><td>Part I</td><td>Revenue grew rapidly but program delivery did not scale proportionally</td></tr>
+        <tr><td>Travel expenses</td><td>Part IX, Line 17; Schedule J</td><td>Significant travel costs allocated to "Program"</td></tr>
+      </tbody>
+    </table>
+
+    <div class="verdict">
+      <strong>Outcome:</strong> CEO Nardizzi and COO Giordano were fired in March 2016. No formal enforcement action was taken by regulators. WWP implemented governance reforms and reduced overhead. This case demonstrates that media investigation, not regulatory action, drove accountability.
+    </div>
+
+    <div class="lesson">
+      <strong>What would have caught it earlier:</strong> Year-over-year trend analysis of Part IX, Line 18 (Conferences/Conventions/Meetings) would have shown a 1,429% increase from 2010 to 2014. That single line item, growing at 15x while program outcomes remained flat, should have triggered scrutiny of how conference expenses were being allocated across functional categories. The gap between WWP's self-reported program ratio and the ratio calculated by CharityWatch using a more conservative allocation methodology illustrates why independent recalculation of functional expenses is essential.
+    </div>
+  </div>
+
+  <!-- CASE 5: CENTRAL ASIA INSTITUTE -->
+  <div class="case-study" id="cai">
+    <h3>5. Central Asia Institute / Greg Mortenson</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>Montana Attorney General; 60 Minutes investigation</dd>
+      <dt>Year</dt><dd>2011 investigation; 2012 settlement</dd>
+      <dt>Amount</dt><dd>$6+ million misspent; $1 million settlement repayment</dd>
+      <dt>Fraud Types</dt><dd>Self-dealing, book royalty scheme, expense misallocation, program fabrication</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>Greg Mortenson, author of "Three Cups of Tea" and founder of the Central Asia Institute (CAI), used charitable funds for personal enrichment through an intertwined book promotion and charity operation. CAI made bulk purchases of Mortenson's books at retail prices using charitable donations, and Mortenson kept the royalties from those sales. CAI also paid expensive advertising costs for the books. Simultaneously, Mortenson accepted speaking fees from book event sponsors while CAI was paying all his travel expenses.</p>
+    <p>Beyond the financial misconduct, 60 Minutes visited 30 schools CAI claimed to have built and found half empty or unsupported by the nonprofit. The central narrative of "Three Cups of Tea" itself was later found to contain significant fabrications. The Montana AG determined Mortenson had misspent over $6 million but found no criminality, treating it as mismanagement rather than fraud.</p>
+
+    <h4>990 Indicators Present Before Investigation</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>990 Location</th><th>What It Showed</th></tr></thead>
+      <tbody>
+        <tr><td>Book purchases as program expense</td><td>Part IX</td><td>Large expenditures classified as "program" that were actually book purchases benefiting Mortenson personally through royalties</td></tr>
+        <tr><td>Travel expenses</td><td>Part IX, Line 17</td><td>Extensive travel paid by CAI while Mortenson simultaneously collected speaking fees from event sponsors</td></tr>
+        <tr><td>Advertising/promotion costs</td><td>Part IX</td><td>Book advertising paid from charitable funds</td></tr>
+        <tr><td>Governance concentration</td><td>Part VII; Part VI</td><td>Mortenson dominated the organization with minimal independent oversight</td></tr>
+        <tr><td>Program verification</td><td>Part III</td><td>Program descriptions claimed school construction at scales that could not be verified</td></tr>
+      </tbody>
+    </table>
+
+    <div class="lesson">
+      <strong>What would have caught it earlier:</strong> The book purchase scheme is visible on the 990 as a large "program" expense category. Cross-referencing this with the fact that the organization's founder was the book's author and royalty recipient would immediately reveal the self-dealing structure. The dual compensation issue (CAI paying travel while Mortenson collected speaking fees) would appear in a simple comparison of CAI's travel line item against Mortenson's external income disclosures. The program fabrication issue (non-existent schools) requires field verification that goes beyond financial forensics, but the disproportionate ratio of claimed program output to actual verifiable program activity was a signal.
+    </div>
+  </div>
+
+  <!-- CASE 6: KARS4KIDS -->
+  <div class="case-study" id="k4k">
+    <h3>6. Kars4Kids / Oorah</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>Pennsylvania AG (2009), Oregon AG (2009), Minnesota AG (2017), class action (2024)</dd>
+      <dt>Year</dt><dd>2009 settlements; 2017 Minnesota investigation; 2024 class action</dd>
+      <dt>Amount</dt><dd>$3 million raised in Minnesota; less than $12,000 (0.4%) went to Minnesota children</dd>
+      <dt>Fraud Types</dt><dd>Deceptive solicitation, mission concealment, pass-through to related organization</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>Kars4Kids solicited vehicle donations nationally through ubiquitous radio, TV, and online advertising claiming donations would "help kids." The advertisements did not disclose that more than 90% of Kars4Kids' charitable expenditures were transferred to Oorah, Inc., a New Jersey-based organization whose stated mission is to develop Orthodox Jewish children and families. Donors believed they were supporting children in their local communities regardless of religious affiliation.</p>
+    <p>The Minnesota Attorney General conducted a compliance review and submitted a 300-page report to the IRS. Between 2012 and 2014, Kars4Kids raised $3 million in Minnesota, but less than $12,000 went to Minnesota children. The report was shared with attorneys general in other states.</p>
+
+    <h4>990 Indicators Present Before Investigation</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>990 Location</th><th>What It Showed</th></tr></thead>
+      <tbody>
+        <tr><td>Grants to related organization</td><td>Schedule I; Schedule R</td><td>90%+ of expenditures transferred to Oorah, a related organization</td></tr>
+        <tr><td>Related organization relationship</td><td>Schedule R</td><td>Kars4Kids and Oorah share governance, creating a pass-through structure</td></tr>
+        <tr><td>Mission mismatch</td><td>Part III; Part I</td><td>Advertised purpose ("help kids") diverged from actual beneficiary population</td></tr>
+        <tr><td>Geographic mismatch</td><td>Schedule I</td><td>National solicitation with program benefits concentrated in NJ/NY</td></tr>
+        <tr><td>Advertising/fundraising costs</td><td>Part IX, Column C; Schedule G</td><td>Heavy advertising expenditure for national solicitation campaign</td></tr>
+      </tbody>
+    </table>
+
+    <div class="lesson">
+      <strong>What would have caught it earlier:</strong> Schedule R and Schedule I provide the complete picture. When 90%+ of a charity's expenditures flow to a single related organization, the filing entity functions as a fundraising arm, not an independent charity. Comparing the solicitation language in advertising (available publicly) with the actual grant recipients on Schedule I reveals the deception. The Minnesota investigation demonstrates the power of state AG compliance reviews: the 300-page report built the case from publicly available 990 data combined with state registration filings and solicitation records.
+    </div>
+  </div>
+
+  <!-- CASE 7: WOMEN'S CANCER FUND -->
+  <div class="case-study" id="wcf">
+    <h3>7. Women's Cancer Fund</h3>
+    <dl class="case-meta">
+      <dt>Enforcement Body</dt><dd>FTC + 10 state AGs</dd>
+      <dt>Year</dt><dd>2024 complaint; 2025 settlement</dd>
+      <dt>Amount</dt><dd>$18+ million collected; approximately 1 cent per dollar reached beneficiaries</dd>
+      <dt>Fraud Types</dt><dd>Fundraising fraud, telemarketing mill, operator enrichment</dd>
+    </dl>
+
+    <h4>The Scheme</h4>
+    <p>Gregory B. Anderson operated Women's Cancer Fund, soliciting donations by claiming funds would support women undergoing cancer treatment and their families' basic needs. Between 2017 and 2022, the charity collected over $18 million, but approximately one penny out of every dollar went to actual cancer patients. Anderson enriched himself and paid for-profit fundraisers the vast majority of collected funds.</p>
+
+    <h4>990 Indicators</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Indicator</th><th>What It Would Show</th></tr></thead>
+      <tbody>
+        <tr><td>Program expense ratio</td><td>Below 1% cash-to-program when properly calculated</td></tr>
+        <tr><td>Professional fundraising fees (Schedule G)</td><td>Fundraisers retaining 99%+ of gross receipts</td></tr>
+        <tr><td>Officer compensation relative to program</td><td>Anderson's compensation exceeding total charitable disbursements</td></tr>
+        <tr><td>Governance</td><td>Single-person control with no independent oversight</td></tr>
+      </tbody>
+    </table>
+
+    <div class="verdict">
+      <strong>Settlement (Sep 2025):</strong> $18.25 million suspended judgment. Permanent business cessation. Donor information destruction. Anderson permanently banned from nonprofit work.
+    </div>
+  </div>
+
+  <!-- CROSS-CASE PATTERNS -->
+  <div class="case-study" id="patterns">
+    <h3>Cross-Case Patterns: What Fraud Looks Like on the 990</h3>
+
+    <p>Seven cases, spanning 15 years of enforcement, reveal consistent forensic patterns.</p>
+
+    <h4>Universal Red Flags Across All Cases</h4>
+    <table class="indicator-table">
+      <thead><tr><th>Pattern</th><th>Cases Where Present</th><th>990 Detection Point</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Governance concentration</strong>: Single individual or family controlling all financial decisions without independent board oversight</td>
+          <td>All 7 cases</td>
+          <td>Part VI (governance); Part VII (officer overlap)</td>
+        </tr>
+        <tr>
+          <td><strong>Absence of conflict-of-interest enforcement</strong>: Written policies exist on paper but are not monitored or enforced</td>
+          <td>All 7 cases</td>
+          <td>Part VI, Lines 12a-c</td>
+        </tr>
+        <tr>
+          <td><strong>Expense misclassification</strong>: Personal, overhead, or fundraising costs classified as "program"</td>
+          <td>CFA, WWP, CAI, Kars4Kids</td>
+          <td>Part IX functional expense allocation</td>
+        </tr>
+        <tr>
+          <td><strong>Related-party transactions without arm's-length terms</strong></td>
+          <td>CFA, Trump, NRA, CAI, Kars4Kids</td>
+          <td>Schedule L; Schedule R</td>
+        </tr>
+        <tr>
+          <td><strong>False 990 attestations</strong>: Answering "No" to self-dealing or excess benefit questions despite known violations</td>
+          <td>Trump Foundation (admitted on 2015 return)</td>
+          <td>Part IV; comparison across filing years</td>
+        </tr>
+        <tr>
+          <td><strong>Vendor concentration</strong>: Single vendor receiving disproportionate share of total expenses</td>
+          <td>NRA (Ackerman McQueen), CFA (professional fundraisers)</td>
+          <td>Part IX, Lines 11a-g; Schedule G</td>
+        </tr>
+        <tr>
+          <td><strong>Gap between solicitation narrative and actual disbursement</strong></td>
+          <td>CFA, Kars4Kids, WCF</td>
+          <td>Part III vs. Schedule I vs. public solicitation materials</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Temporal Pattern</h4>
+    <p>In every case, the fraud indicators were visible on the 990 for years before enforcement action. The median lag between detectable indicators and enforcement was approximately 5-7 years. This gap represents the investigative opportunity: organizations exhibiting these patterns on their current 990s may be operating fraudulently right now, years before any enforcement action reaches them.</p>
+  </div>
+
+</div>
+</body>
+</html>

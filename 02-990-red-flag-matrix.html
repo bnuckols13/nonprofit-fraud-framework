@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>990 Red Flag Matrix - Nonprofit Financial Forensics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: #1a1a2e; color: #e0e0e0; padding: 2rem 1.2rem;
+    overflow-y: auto; box-sizing: border-box; z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.9rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 1000px; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+  th { background: #1a1a2e; color: #fff; padding: 0.7rem 0.5rem; text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 0.6rem 0.5rem; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .flag-red { color: #f44336; font-weight: 600; }
+  .flag-amber { color: #ff9800; font-weight: 600; }
+  .flag-info { color: #2196f3; font-weight: 600; }
+  .section-box { background: #f0f4f8; border: 1px solid #d0d8e0; border-radius: 6px; padding: 1.5rem; margin: 2rem 0; }
+  .section-box h3 { margin-top: 0; color: #1a1a2e; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } table { font-size: 0.8rem; } }
+  @media (max-width: 768px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Nonprofit Forensics</h2>
+  <a href="index.html">Overview</a>
+  <div class="nav-section">Framework</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html" class="active">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+  <a href="06-sources.html">6. Sources &amp; Gaps</a>
+  <a href="07-pattern-analysis.html">7. Pattern Analysis</a>
+</nav>
+
+<div class="main-content">
+  <div class="doc-meta">
+    <strong>Chapter 2: 990 Red Flag Matrix</strong><br>
+    Nonprofit Financial Forensics Framework<br>
+    Generated: April 12, 2026 | v1.0
+  </div>
+
+  <h1>990 Red Flag Matrix: Line Items Mapped to Fraud Types</h1>
+
+  <nav>
+    <h4>Table of Contents</h4>
+    <ul>
+      <li><a href="#part1">Part I: Summary (Revenue vs. Expenses)</a></li>
+      <li><a href="#part4">Part IV: Checklist of Required Schedules</a></li>
+      <li><a href="#part6">Part VI: Governance, Management &amp; Disclosure</a></li>
+      <li><a href="#part7">Part VII: Compensation</a></li>
+      <li><a href="#part9">Part IX: Functional Expenses</a></li>
+      <li><a href="#part10">Part X: Balance Sheet</a></li>
+      <li><a href="#sched-a">Schedule A: Public Charity Status</a></li>
+      <li><a href="#sched-b">Schedule B: Contributors</a></li>
+      <li><a href="#sched-g">Schedule G: Fundraising Activities</a></li>
+      <li><a href="#sched-j">Schedule J: Compensation Details</a></li>
+      <li><a href="#sched-l">Schedule L: Interested Person Transactions</a></li>
+      <li><a href="#sched-m">Schedule M: Non-Cash Contributions</a></li>
+      <li><a href="#sched-o">Schedule O: Supplemental Information</a></li>
+      <li><a href="#sched-r">Schedule R: Related Organizations</a></li>
+      <li><a href="#master">Master Cross-Reference Matrix</a></li>
+    </ul>
+  </nav>
+
+  <!-- PART I -->
+  <div class="section-box" id="part1">
+    <h3>Part I: Summary (Revenue vs. Expenses)</h3>
+    <p>The summary page provides the first-pass view of organizational health. Look for fundamental anomalies before drilling into schedules.</p>
+    <table>
+      <thead>
+        <tr><th>Line</th><th>Item</th><th>Red Flag</th><th>Fraud Type Indicated</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1-8</td><td>Revenue lines</td>
+          <td class="flag-red">Revenue declining while expenses remain flat or increase</td>
+          <td>Financial misstatement, potential embezzlement</td>
+        </tr>
+        <tr>
+          <td>8</td><td>Contributions and grants</td>
+          <td class="flag-red">Contributions consisting primarily of non-cash (GIK) rather than cash</td>
+          <td>Program service inflation via GIK manipulation</td>
+        </tr>
+        <tr>
+          <td>12</td><td>Total revenue</td>
+          <td class="flag-amber">Revenue spike without corresponding program expansion</td>
+          <td>Potential inflated revenue or accounting manipulation</td>
+        </tr>
+        <tr>
+          <td>13</td><td>Grants and similar amounts paid</td>
+          <td class="flag-red">Large grants to related organizations (check against Schedule R)</td>
+          <td>Shell network, circular granting</td>
+        </tr>
+        <tr>
+          <td>15</td><td>Salaries, compensation, benefits</td>
+          <td class="flag-red">Compensation consuming >50% of total expenses</td>
+          <td>Compensation abuse, ghost employees</td>
+        </tr>
+        <tr>
+          <td>16a</td><td>Professional fundraising fees</td>
+          <td class="flag-red">Professional fundraising fees exceeding 50% of total contributions</td>
+          <td>Fundraising fraud, telemarketing mill</td>
+        </tr>
+        <tr>
+          <td>18</td><td>Total expenses</td>
+          <td class="flag-amber">Total expenses exceeding total revenue for multiple consecutive years</td>
+          <td>Endowment raiding, restricted fund misuse, or financial misstatement</td>
+        </tr>
+        <tr>
+          <td>19</td><td>Revenue less expenses</td>
+          <td class="flag-red">Persistent deficits or wildly fluctuating surpluses</td>
+          <td>Multiple fraud types, operational unsustainability</td>
+        </tr>
+        <tr>
+          <td>20</td><td>Total assets</td>
+          <td class="flag-red">Rapid asset decline not explained by program investment</td>
+          <td>Embezzlement, endowment raiding, asset diversion</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART IV -->
+  <div class="section-box" id="part4">
+    <h3>Part IV: Checklist of Required Schedules</h3>
+    <p>Part IV trigger questions determine which schedules must be filed. Missing required schedules is itself a red flag. Pay special attention to "No" answers on questions 25-28 (Schedule L triggers) and 33-38 (Schedule R triggers).</p>
+    <table>
+      <thead>
+        <tr><th>Line</th><th>Trigger Question</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>17</td><td>Use of professional fundraiser?</td><td class="flag-red">"Yes" requires Schedule G; absence of Schedule G when fundraising costs are high</td></tr>
+        <tr><td>25a</td><td>Excess benefit transaction?</td><td class="flag-red">Any "Yes" triggers Schedule L, Part I. Requires immediate investigation.</td></tr>
+        <tr><td>25b</td><td>Aware of prior-year excess benefit?</td><td class="flag-red">"Yes" indicates known, unresolved self-dealing. Compare to prior-year 990.</td></tr>
+        <tr><td>26</td><td>Loans to/from interested persons?</td><td class="flag-red">"Yes" triggers Schedule L, Part II. Examine loan terms, repayment status.</td></tr>
+        <tr><td>27</td><td>Grants to interested persons?</td><td class="flag-amber">"Yes" triggers Schedule L, Part III. Verify arm's-length nature.</td></tr>
+        <tr><td>28a-c</td><td>Business transactions with interested persons?</td><td class="flag-red">"Yes" triggers Schedule L, Part IV. Cross-reference with Schedule R.</td></tr>
+        <tr><td>29</td><td>Non-cash contributions >$25K?</td><td class="flag-amber">"Yes" triggers Schedule M. Scrutinize GIK valuations.</td></tr>
+        <tr><td>33-38</td><td>Related organization questions</td><td class="flag-red">"Yes" triggers Schedule R. Map the full network.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART VI -->
+  <div class="section-box" id="part6">
+    <h3>Part VI: Governance, Management &amp; Disclosure</h3>
+    <p>Governance failures create the conditions for fraud. Organizations answering "No" to multiple governance questions present elevated risk profiles.</p>
+    <table>
+      <thead>
+        <tr><th>Line</th><th>Question</th><th>Red Flag When "No"</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2</td><td>Family or business relationships among officers?</td><td class="flag-amber">Undisclosed relationships indicate potential self-dealing</td></tr>
+        <tr><td>3</td><td>Management delegated to outside entity?</td><td class="flag-info">If "Yes," examine whether the entity is related</td></tr>
+        <tr><td>6</td><td>Independent members constitute majority?</td><td class="flag-red">"No" indicates insider-dominated board, conditions for self-dealing</td></tr>
+        <tr><td>8a</td><td>Minutes documenting governing body decisions?</td><td class="flag-red">"No" suggests weak governance, lack of oversight</td></tr>
+        <tr><td>11a</td><td>Provided Form 990 to board before filing?</td><td class="flag-red">"No" means the board is not reviewing its own financial disclosures</td></tr>
+        <tr><td>12a</td><td>Written conflict of interest policy?</td><td class="flag-red">"No" is a structural prerequisite for self-dealing</td></tr>
+        <tr><td>12c</td><td>Policy regularly monitored and enforced?</td><td class="flag-red">"No" makes even an existing policy meaningless</td></tr>
+        <tr><td>13</td><td>Written whistleblower policy?</td><td class="flag-red">"No" eliminates the #1 fraud detection mechanism (43% of detections come from tips)</td></tr>
+        <tr><td>15a-b</td><td>Compensation review process?</td><td class="flag-red">"No" means compensation is not subject to comparability analysis. Conditions for excess benefit transactions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART VII -->
+  <div class="section-box" id="part7">
+    <h3>Part VII: Compensation of Officers, Directors, Key Employees</h3>
+    <table>
+      <thead>
+        <tr><th>Column</th><th>Item</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>D</td><td>Reportable compensation from organization</td><td class="flag-red">Single individual receiving >5% of total expenses (at orgs under $5M)</td></tr>
+        <tr><td>E</td><td>Reportable compensation from related organizations</td><td class="flag-amber">Dual compensation from organization AND related entity</td></tr>
+        <tr><td>F</td><td>Estimated other compensation</td><td class="flag-amber">Large "other" compensation that may include hidden benefits</td></tr>
+        <tr><td>All</td><td>Officer list</td><td class="flag-red">Family members serving as multiple officers; same individuals appearing across Schedule R entities</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART IX -->
+  <div class="section-box" id="part9">
+    <h3>Part IX: Statement of Functional Expenses</h3>
+    <p>This is the most manipulated section of the 990. The three-column structure (Program / Management &amp; General / Fundraising) creates incentives to inflate program and deflate overhead. There is no mandated allocation methodology, making manipulation difficult to detect without external benchmarks.</p>
+    <table>
+      <thead>
+        <tr><th>Line</th><th>Item</th><th>Red Flag</th><th>What to Check</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5-10</td><td>Compensation lines</td>
+          <td class="flag-amber">90%+ of compensation allocated to "Program"</td>
+          <td>Requires time-study documentation to justify. Most legitimate orgs allocate 60-80% to program.</td>
+        </tr>
+        <tr>
+          <td>11a</td><td>Management fees</td>
+          <td class="flag-red">Large management fees paid to related entities</td>
+          <td>Cross-reference with Schedule R and Schedule L</td>
+        </tr>
+        <tr>
+          <td>11e</td><td>Professional fundraising fees</td>
+          <td class="flag-red">High absolute amount; should match Schedule G disclosures</td>
+          <td>Compare to total contributions (Part I, Line 8)</td>
+        </tr>
+        <tr>
+          <td>16</td><td>Occupancy</td>
+          <td class="flag-amber">Occupancy 100% allocated to program without explanation</td>
+          <td>Compare to square footage allocation methodology</td>
+        </tr>
+        <tr>
+          <td>17</td><td>Travel</td>
+          <td class="flag-amber">High travel costs relative to program scope; all allocated to "Program"</td>
+          <td>Cross-reference with Schedule J first-class travel disclosures</td>
+        </tr>
+        <tr>
+          <td>24e</td><td>Other expenses</td>
+          <td class="flag-red">Large amounts in "Other" without Schedule O explanation</td>
+          <td>Vague "other" categories can conceal diverted funds</td>
+        </tr>
+        <tr>
+          <td>25</td><td>Total functional expenses</td>
+          <td class="flag-red">Program ratio below 65%, or below 33% (probable sham)</td>
+          <td>Calculate: Column B / Column A. Compare to sector benchmarks.</td>
+        </tr>
+        <tr>
+          <td>26</td><td>Joint costs (fundraising/program)</td>
+          <td class="flag-amber">Large joint cost allocation to program</td>
+          <td>Joint cost allocation requires meeting three FASB criteria (purpose, audience, content). Abuse of joint cost rules is a primary mechanism for inflating program ratios.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART X -->
+  <div class="section-box" id="part10">
+    <h3>Part X: Balance Sheet</h3>
+    <table>
+      <thead>
+        <tr><th>Line</th><th>Item</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Cash</td><td class="flag-red">Cash balance less than 1/6 of annual expenses (less than 2 months' reserves)</td></tr>
+        <tr><td>5-6</td><td>Receivables</td><td class="flag-amber">Pledges receivable growing while cash contributions decline (potential phantom donors)</td></tr>
+        <tr><td>11</td><td>Investments (publicly traded)</td><td class="flag-amber">Year-over-year decline exceeding market performance</td></tr>
+        <tr><td>13</td><td>Investments (other)</td><td class="flag-red">"Other" investments growing without explanation; potential insider schemes</td></tr>
+        <tr><td>20</td><td>Loans to officers</td><td class="flag-red">Any balance indicates potential self-dealing; cross-reference Schedule L</td></tr>
+        <tr><td>27</td><td>Unrestricted net assets</td><td class="flag-red">Negative unrestricted net assets indicate potential restricted fund invasion</td></tr>
+        <tr><td>28</td><td>Temporarily restricted net assets</td><td class="flag-red">Declining restricted assets without corresponding program spending</td></tr>
+        <tr><td>29</td><td>Permanently restricted net assets</td><td class="flag-red">Any decline in permanently restricted assets is a critical violation</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE A -->
+  <div class="section-box" id="sched-a">
+    <h3>Schedule A: Public Charity Status &amp; Public Support Test</h3>
+    <p>Public charities must demonstrate broad public support (33% threshold over a rolling 5-year period). Failing the test triggers reclassification to private foundation status. Single-donor dependence creates vulnerability to control and manipulation.</p>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>What to Examine</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>II or III</td><td>Public support calculation</td><td class="flag-red">Public support percentage below 33%; organization barely meeting threshold</td></tr>
+        <tr><td>II, Line 1</td><td>Gifts/grants/contributions</td><td class="flag-amber">Single contributor providing >25% of total support</td></tr>
+        <tr><td>II, Line 7e</td><td>Excess contributor amounts</td><td class="flag-amber">Large "excess" amounts (contributions from a single donor exceeding 2% of total support are excluded from the numerator)</td></tr>
+        <tr><td>III</td><td>Facts and circumstances test</td><td class="flag-info">Organization relying on facts-and-circumstances (10% floor) rather than meeting the 33% test directly</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE B -->
+  <div class="section-box" id="sched-b">
+    <h3>Schedule B: Schedule of Contributors</h3>
+    <p>Not publicly disclosed (only available to the IRS), but organizations must file it. Extreme contributor concentration creates conditions for donor control and mission capture.</p>
+    <table>
+      <thead>
+        <tr><th>Indicator</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Number of contributors listed</td><td class="flag-amber">Very few contributors (1-3) providing the majority of revenue</td></tr>
+        <tr><td>Single donor concentration</td><td class="flag-red">Single donor providing >50% of total contributions (potential pass-through entity)</td></tr>
+        <tr><td>Non-cash contributions</td><td class="flag-amber">Majority of contributions listed as non-cash; cross-reference Schedule M valuations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE G -->
+  <div class="section-box" id="sched-g">
+    <h3>Schedule G: Fundraising &amp; Gaming Activities</h3>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>What to Examine</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>I</td><td>Professional fundraising services</td><td class="flag-red">Fundraiser retaining >50% of gross receipts. At 80%+, probable fraudulent operation.</td></tr>
+        <tr><td>I</td><td>Number of fundraisers used</td><td class="flag-amber">Multiple fundraising firms, especially if all retain high percentages</td></tr>
+        <tr><td>I</td><td>Net amount to charity</td><td class="flag-red">Net amount below 20% of gross receipts is a definitive sham indicator</td></tr>
+        <tr><td>II</td><td>Fundraising events</td><td class="flag-amber">Event expenses exceeding event revenue (net loss fundraising events used for insider entertainment)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE J -->
+  <div class="section-box" id="sched-j">
+    <h3>Schedule J: Compensation Information</h3>
+    <p>Required for any officer/director/key employee receiving >$150,000 in total compensation. Contains the detail that Part VII summarizes.</p>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>Item</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>I, Line 1a</td><td>First-class or charter travel</td><td class="flag-red">Any "Yes" requires investigation. NRA paid for LaPierre's private flights and helicopter to NASCAR races.</td></tr>
+        <tr><td>I, Line 1a</td><td>Travel for companions</td><td class="flag-red">"Yes" indicates organization paying for non-employee travel (family, friends)</td></tr>
+        <tr><td>I, Line 1a</td><td>Tax indemnification / gross-up payments</td><td class="flag-red">"Yes" means organization pays taxes on insider's behalf, increasing true compensation above reported amount</td></tr>
+        <tr><td>I, Line 1a</td><td>Housing/personal use of residence</td><td class="flag-amber">Organization-provided housing unless clearly program-related (e.g., clergy housing)</td></tr>
+        <tr><td>I, Line 1a</td><td>Club dues or membership fees</td><td class="flag-amber">Private club memberships paid by the organization</td></tr>
+        <tr><td>I, Line 3</td><td>Written compensation policy?</td><td class="flag-red">"No" eliminates the comparability defense against excess benefit claims</td></tr>
+        <tr><td>I, Line 4a</td><td>Severance payments</td><td class="flag-amber">Large severance without documented employment agreement</td></tr>
+        <tr><td>I, Line 4b</td><td>Supplemental retirement plans</td><td class="flag-amber">SERPs or 457(b) plans providing outsized deferred compensation</td></tr>
+        <tr><td>II</td><td>Compensation detail</td><td class="flag-red">Base compensation + bonus + other = total significantly exceeding comparables</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE L -->
+  <div class="section-box" id="sched-l">
+    <h3>Schedule L: Transactions with Interested Persons</h3>
+    <p>The single most important schedule for detecting self-dealing. Any entry here demands investigation. The IRS defines "interested persons" as current/former officers, directors, trustees, key employees, highest compensated employees, disqualified persons under Section 4958, and their family members.</p>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>Transaction Type</th><th>Red Flag</th><th>Cross-Reference</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>I</td><td>Excess benefit transactions</td>
+          <td class="flag-red">Any entry. The organization has acknowledged providing economic benefit to an insider exceeding fair market value consideration. The disqualified person faces a 25% excise tax (200% if uncorrected).</td>
+          <td>Form 4720 (excise tax return); IRS audit history</td>
+        </tr>
+        <tr>
+          <td>II</td><td>Loans to/from interested persons</td>
+          <td class="flag-red">Any loan to an insider. Examine interest rate vs. market, repayment schedule, and whether payments are actually being made. "Loans" that are never repaid are de facto compensation.</td>
+          <td>Part X, Line 20 (balance sheet); bank records</td>
+        </tr>
+        <tr>
+          <td>III</td><td>Grants or assistance to interested persons</td>
+          <td class="flag-amber">Grants to officers/directors or their family members. Requires documented selection criteria independent of the relationship.</td>
+          <td>Schedule I; Part III program descriptions</td>
+        </tr>
+        <tr>
+          <td>IV</td><td>Business transactions with interested persons</td>
+          <td class="flag-red">Organization doing business with companies owned by insiders. Must demonstrate arm's-length terms. Threshold: >$100K or 10% of organization's gross receipts.</td>
+          <td>Schedule R (related orgs); vendor records; property records</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE M -->
+  <div class="section-box" id="sched-m">
+    <h3>Schedule M: Non-Cash Contributions</h3>
+    <p>Required when non-cash contributions exceed $25,000. This is the primary vehicle for GIK valuation fraud, as demonstrated by the Cancer Fund of America ($223M in falsified GIK).</p>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pharmaceuticals / medical supplies</td><td class="flag-red">Historically the most inflated GIK category. Valuation at wholesale prices can dramatically overstate true value, especially for near-expiration products or those with no domestic market.</td></tr>
+        <tr><td>Clothing and household goods</td><td class="flag-amber">Valuation methodology should reflect thrift-store resale value, not retail replacement cost.</td></tr>
+        <tr><td>Real estate</td><td class="flag-red">Requires qualified appraisal. Check whether appraiser is independent of the donor and the organization.</td></tr>
+        <tr><td>Total GIK as % of total revenue</td><td class="flag-red">GIK exceeding 50% of total revenue. Organization may be manufacturing its size through inflated GIK valuations.</td></tr>
+        <tr><td>GIK redistribution</td><td class="flag-amber">Organization receiving GIK and immediately passing it to another organization, taking credit for the full value as "program expense."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE O -->
+  <div class="section-box" id="sched-o">
+    <h3>Schedule O: Supplemental Information</h3>
+    <table>
+      <thead>
+        <tr><th>What to Look For</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Explanations of significant diversions of assets</td><td class="flag-red">Part IV, Line 5 requires disclosure of diversions exceeding the lesser of 5% of gross receipts, 5% of total assets, or $250,000</td></tr>
+        <tr><td>Descriptions of "Other expenses" (Part IX, Line 24e)</td><td class="flag-amber">Vague descriptions like "miscellaneous," "program support," or "other program" without specificity</td></tr>
+        <tr><td>Compensation methodology explanations</td><td class="flag-info">Look for whether the organization describes its comparability process for setting compensation</td></tr>
+        <tr><td>Missing explanations</td><td class="flag-red">Part IX requires explanation when functional expense allocation methodology changes year-over-year. Absence suggests manipulation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SCHEDULE R -->
+  <div class="section-box" id="sched-r">
+    <h3>Schedule R: Related Organizations &amp; Unrelated Partnerships</h3>
+    <p>Critical for detecting shell nonprofit networks and circular granting patterns. Map the full ecosystem of related entities.</p>
+    <table>
+      <thead>
+        <tr><th>Part</th><th>What to Examine</th><th>Red Flag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>I</td><td>Disregarded entities</td><td class="flag-amber">Single-member LLCs owned by the nonprofit. Examine whether they serve legitimate purposes or obscure transactions.</td></tr>
+        <tr><td>II</td><td>Related tax-exempt organizations</td><td class="flag-red">Multiple related 501(c)(3) organizations with overlapping officers (Cancer Fund of America pattern). Check for circular granting.</td></tr>
+        <tr><td>III</td><td>Related organizations taxable as partnerships</td><td class="flag-red">Nonprofit involved in taxable partnerships. Examine whether partnership generates unrelated business income or benefits insiders.</td></tr>
+        <tr><td>IV</td><td>Unrelated organizations taxable as partnerships</td><td class="flag-amber">Revenue flowing through complex partnership structures may obscure fund flows.</td></tr>
+        <tr><td>V</td><td>Transactions with related organizations</td><td class="flag-red">Inter-entity transfers, shared services, and cost-sharing arrangements. Map all flows to identify circular patterns.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MASTER MATRIX -->
+  <h2 id="master">Master Cross-Reference Matrix: Fraud Type to 990 Location</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fraud Type</th>
+        <th>Primary 990 Location</th>
+        <th>Secondary Indicators</th>
+        <th>Priority Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Executive compensation abuse</td>
+        <td>Part VII; Schedule J</td>
+        <td>Schedule L Part I; Part VI Lines 15a-b</td>
+        <td class="flag-red">HIGH</td>
+      </tr>
+      <tr>
+        <td>Self-dealing</td>
+        <td>Schedule L (all parts)</td>
+        <td>Part IV Lines 25-28; Part VI Line 12a; Schedule R</td>
+        <td class="flag-red">CRITICAL</td>
+      </tr>
+      <tr>
+        <td>Grant diversion / restricted fund misuse</td>
+        <td>Part X Lines 27-29; Schedule D Part V</td>
+        <td>Part I Lines 1-8; Part III; Schedule O</td>
+        <td class="flag-red">HIGH</td>
+      </tr>
+      <tr>
+        <td>Fundraising fraud</td>
+        <td>Schedule G Part I; Part I Line 16a</td>
+        <td>Part IX Column C; Part IV Line 17</td>
+        <td class="flag-red">CRITICAL</td>
+      </tr>
+      <tr>
+        <td>Program service inflation</td>
+        <td>Part IX (all columns)</td>
+        <td>Schedule M; Part III; Schedule O Line 24e</td>
+        <td class="flag-amber">MEDIUM</td>
+      </tr>
+      <tr>
+        <td>Ghost employees / phantom vendors</td>
+        <td>Part IX Lines 5-10, 11a-g</td>
+        <td>Part VII; W-2/1099 cross-check (external)</td>
+        <td class="flag-red">HIGH</td>
+      </tr>
+      <tr>
+        <td>Real estate schemes</td>
+        <td>Schedule L Part IV; Part IX Line 16</td>
+        <td>Schedule D Part VI; Part X; property records (external)</td>
+        <td class="flag-amber">MEDIUM</td>
+      </tr>
+      <tr>
+        <td>Investment manipulation</td>
+        <td>Schedule D Part V; Part VIII Lines 3-7</td>
+        <td>Part X Lines 11-13; Schedule L Part IV; Schedule R</td>
+        <td class="flag-red">HIGH</td>
+      </tr>
+      <tr>
+        <td>Fiscal sponsorship abuse</td>
+        <td>Part I Lines 13-14; Schedule I</td>
+        <td>Schedule R; Part III</td>
+        <td class="flag-amber">MEDIUM</td>
+      </tr>
+      <tr>
+        <td>Shell nonprofit networks</td>
+        <td>Schedule R (all parts)</td>
+        <td>Part VII (overlapping officers); Schedule I; Part IV Lines 33-38</td>
+        <td class="flag-red">CRITICAL</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

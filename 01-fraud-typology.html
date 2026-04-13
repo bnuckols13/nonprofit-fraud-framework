@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud Typology - Nonprofit Financial Forensics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: #1a1a2e; color: #e0e0e0; padding: 2rem 1.2rem;
+    overflow-y: auto; box-sizing: border-box; z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.9rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 900px; }
+  .fraud-type { background: #f8f9fa; border-left: 4px solid #1a1a2e; padding: 1.5rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+  .fraud-type h3 { margin-top: 0; color: #1a1a2e; }
+  .fraud-type .severity { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-left: 0.5rem; }
+  .severity-high { background: #f44336; color: #fff; }
+  .severity-medium { background: #ff9800; color: #fff; }
+  .severity-critical { background: #9c27b0; color: #fff; }
+  .indicator-list { margin: 0.5rem 0; padding-left: 1.2rem; }
+  .indicator-list li { margin-bottom: 0.3rem; font-size: 0.95rem; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } }
+  @media (max-width: 768px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Nonprofit Forensics</h2>
+  <a href="index.html">Overview</a>
+  <div class="nav-section">Framework</div>
+  <a href="01-fraud-typology.html" class="active">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+  <a href="06-sources.html">6. Sources &amp; Gaps</a>
+  <a href="07-pattern-analysis.html">7. Pattern Analysis</a>
+</nav>
+
+<div class="main-content">
+  <div class="doc-meta">
+    <strong>Chapter 1: Comprehensive Fraud Typology</strong><br>
+    Nonprofit Financial Forensics Framework<br>
+    Generated: April 12, 2026 | v1.0
+  </div>
+
+  <h1>Comprehensive Taxonomy of Nonprofit Financial Fraud</h1>
+
+  <nav>
+    <h4>Table of Contents</h4>
+    <ul>
+      <li><a href="#type1">1. Executive Compensation Abuse</a></li>
+      <li><a href="#type2">2. Self-Dealing &amp; Related-Party Transactions</a></li>
+      <li><a href="#type3">3. Grant Diversion &amp; Restricted Fund Misuse</a></li>
+      <li><a href="#type4">4. Fundraising Fraud</a></li>
+      <li><a href="#type5">5. Program Service Inflation</a></li>
+      <li><a href="#type6">6. Ghost Employees &amp; Phantom Vendors</a></li>
+      <li><a href="#type7">7. Real Estate Schemes</a></li>
+      <li><a href="#type8">8. Investment Manipulation &amp; Endowment Raiding</a></li>
+      <li><a href="#type9">9. Fiscal Sponsorship Abuse</a></li>
+      <li><a href="#type10">10. Shell Nonprofit Networks</a></li>
+    </ul>
+  </nav>
+
+  <!-- TYPE 1 -->
+  <div class="fraud-type" id="type1">
+    <h3>1. Executive Compensation Abuse <span class="severity severity-high">High Prevalence</span></h3>
+    <p><strong>Definition:</strong> Payment of compensation to officers, directors, or key employees that exceeds fair market value for comparable positions, constituting an "excess benefit transaction" under IRC Section 4958.</p>
+
+    <h4>Mechanism</h4>
+    <p>Insiders set their own compensation without independent board oversight or comparability data. The IRS applies a "rebuttable presumption of reasonableness" test: compensation is presumed reasonable if (a) an independent body approved it, (b) the body relied on comparable data, and (c) the body documented its decision. When all three conditions are absent, the transaction is presumptively excessive.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Base salary inflation:</strong> Salary disproportionate to organizational budget, sector norms, or geographic market</li>
+      <li><strong>Hidden compensation:</strong> First-class travel, personal vehicle use, housing allowances, club memberships, tax gross-ups, and "loans" that are never repaid</li>
+      <li><strong>Deferred compensation manipulation:</strong> Excessive retirement contributions or supplemental executive retirement plans (SERPs) used to obscure total compensation</li>
+      <li><strong>Related-party employment:</strong> Hiring family members at inflated salaries (nepotism), as seen in Cancer Fund of America where the Reynolds family controlled all four sham charities</li>
+      <li><strong>Dual compensation:</strong> Drawing salary from the nonprofit while also receiving fees from vendors or contractors doing business with the nonprofit (as in NRA/Ackerman McQueen relationship)</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part VII, Section A: Officer/director/key employee compensation</li>
+      <li>Schedule J: Detailed compensation, first-class travel, tax indemnification</li>
+      <li>Schedule L, Part I: Excess benefit transactions</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Compensation exceeding 5% of total expenses at organizations under $5M</li>
+      <li>Year-over-year compensation increases exceeding 15% without corresponding revenue growth</li>
+      <li>Schedule J disclosing first-class travel, personal car, housing, or club memberships</li>
+      <li>"No" answers on Part VI governance questions about independent compensation review</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 2 -->
+  <div class="fraud-type" id="type2">
+    <h3>2. Self-Dealing &amp; Related-Party Transactions <span class="severity severity-critical">Critical</span></h3>
+    <p><strong>Definition:</strong> Transactions between the organization and its insiders (officers, directors, key employees, substantial contributors, or their family members) that benefit the insider at the organization's expense.</p>
+
+    <h4>Mechanism</h4>
+    <p>Insiders use organizational resources for personal benefit. IRC Section 4941 (private foundations) and Section 4958 (public charities) impose excise taxes on such transactions, but enforcement depends on disclosure. The Trump Foundation is the canonical example: foundation funds settled Trump's personal legal obligations, purchased a portrait of Trump displayed at a Trump property, and were coordinated with his political campaign.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Direct financial benefit:</strong> Using charity funds to pay personal debts, purchase personal property, or fund personal travel</li>
+      <li><strong>Vendor self-dealing:</strong> Steering contracts to companies owned by insiders or their family members</li>
+      <li><strong>Loans to insiders:</strong> Making below-market or interest-free loans to officers/directors, particularly those that are never repaid</li>
+      <li><strong>Campaign coordination:</strong> Using charitable assets for political purposes (Trump Foundation fundraiser coordinated with 2016 campaign)</li>
+      <li><strong>Personal expense laundering:</strong> Running personal expenses through organizational accounts (NRA paying for LaPierre's home mosquito treatment, landscaping, personal gifts)</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Schedule L, Part I: Excess benefit transactions</li>
+      <li>Schedule L, Part II: Loans to/from interested persons</li>
+      <li>Schedule L, Part III: Grants to interested persons</li>
+      <li>Schedule L, Part IV: Business transactions with interested persons</li>
+      <li>Part IV, Lines 25-28: Trigger questions for Schedule L</li>
+      <li>Part VI, Section B: Governance policies (conflict of interest, document retention)</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Any "Yes" answer on Schedule L triggers requiring immediate investigation</li>
+      <li>False attestations: Part IV "No" answers contradicted by external evidence (Trump Foundation signed false 990s for years)</li>
+      <li>Absence of conflict-of-interest policy (Part VI, Line 12a)</li>
+      <li>Board members who are also vendors, landlords, or creditors of the organization</li>
+      <li>Sudden appearance of new vendors sharing addresses with officers</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 3 -->
+  <div class="fraud-type" id="type3">
+    <h3>3. Grant Diversion &amp; Restricted Fund Misuse <span class="severity severity-high">High Prevalence</span></h3>
+    <p><strong>Definition:</strong> Using restricted grants or donor-designated funds for purposes other than those specified by the grantor or donor.</p>
+
+    <h4>Mechanism</h4>
+    <p>Restricted funds carry legally binding obligations to spend money on designated purposes. Diversion occurs when organizations commingle restricted and unrestricted funds, spend restricted dollars on general operations, or report grant expenditures that did not actually occur. Donor restrictions are legally enforceable, and violation constitutes both breach of fiduciary duty and potential fraud.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Commingling:</strong> Depositing restricted funds into general operating accounts without tracking</li>
+      <li><strong>False reporting:</strong> Submitting grant reports claiming expenditures that did not occur or were unrelated to grant purposes</li>
+      <li><strong>Timing manipulation:</strong> Spending restricted funds before the restriction period, or shifting expenses between grant periods</li>
+      <li><strong>Cost shifting:</strong> Charging personal or unrelated expenses to grant budgets</li>
+      <li><strong>Purpose redirection:</strong> Unilaterally changing how grant funds are spent without grantor approval (a key finding in the Kars4Kids Minnesota investigation, where funds raised for "local kids" went exclusively to Orthodox Jewish programs in New Jersey)</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part X: Balance sheet showing restricted vs. unrestricted net assets</li>
+      <li>Part I, Lines 1-12: Revenue sources (grants vs. contributions)</li>
+      <li>Schedule D: Endowment funds and donor-advised funds</li>
+      <li>Schedule O: Supplemental information that may describe fund restrictions</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Declining restricted net assets with no corresponding program activity</li>
+      <li>Net asset deficits in restricted fund categories</li>
+      <li>Grant revenue reported without corresponding program expenses in matching categories</li>
+      <li>Discrepancies between grant reports filed with funders and 990 reporting</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 4 -->
+  <div class="fraud-type" id="type4">
+    <h3>4. Fundraising Fraud <span class="severity severity-critical">Critical</span></h3>
+    <p><strong>Definition:</strong> Deceptive solicitation practices in which the vast majority of donated funds benefit professional solicitors, the organization's operators, or entities unrelated to the stated charitable purpose.</p>
+
+    <h4>Mechanism</h4>
+    <p>Professional telemarketing firms contract with charities (sometimes sham charities created specifically for this purpose) and retain 80-90% of all funds raised. Donors are told their money supports a cause, while the charity receives pennies on the dollar. In the worst cases, the charity itself is a creation of the telemarketing firm, existing solely to provide a tax-deductible veneer for what is essentially a commercial telemarketing operation.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Telemarketing mills:</strong> Professional solicitors keeping 80-90% of donations (Cancer Fund of America's fundraisers kept 80%+; Women's Cancer Fund solicitors passed through less than 1 cent per dollar)</li>
+      <li><strong>Deceptive solicitation:</strong> Misleading donors about how funds will be used (Kars4Kids advertising "help kids" while funding exclusively Orthodox Jewish programs)</li>
+      <li><strong>Donation skimming:</strong> Employees stealing cash or check donations before recording them</li>
+      <li><strong>Phantom donors:</strong> Creating fictitious donation records to inflate revenue</li>
+      <li><strong>Donor list exploitation:</strong> Selling or sharing donor information without consent</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part I, Line 13: Professional fundraising fees</li>
+      <li>Part IX, Column C: Fundraising expenses</li>
+      <li>Part IV, Line 17: Professional fundraising disclosure trigger</li>
+      <li>Schedule G, Part I: Fundraising activities conducted by professionals</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Fundraising expenses exceeding 50% of total contributions</li>
+      <li>Professional fundraising fees (Schedule G) consuming the majority of gross receipts</li>
+      <li>Year-over-year fundraising expense increases without proportional contribution increases</li>
+      <li>Multiple related organizations sharing the same fundraising firm</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 5 -->
+  <div class="fraud-type" id="type5">
+    <h3>5. Program Service Inflation <span class="severity severity-medium">Medium</span></h3>
+    <p><strong>Definition:</strong> Systematically misclassifying administrative or fundraising expenses as program service expenses to inflate the program expense ratio reported on Part IX of the 990.</p>
+
+    <h4>Mechanism</h4>
+    <p>Because donors, watchdog organizations (Charity Navigator, CharityWatch, BBB Wise Giving Alliance), and grantors evaluate nonprofits partly based on their program expense ratio, organizations face strong incentives to reclassify overhead as program spending. There is no standard methodology for functional expense allocation, which creates legitimate gray areas that bad actors exploit. The "Nonprofit Starvation Cycle" research shows that organizations systematically underreport overhead to appear more efficient, creating a race to the bottom.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Salary reallocation:</strong> Claiming that administrative staff spend most of their time on "program" activities without time-study documentation</li>
+      <li><strong>Occupancy cost shifting:</strong> Allocating 90%+ of rent/utilities to "program" even when significant space serves administrative functions</li>
+      <li><strong>GIK inflation:</strong> Reporting inflated valuations for gifts-in-kind to boost program expense totals (Cancer Fund of America's $223M in falsified GIK)</li>
+      <li><strong>Joint cost allocation abuse:</strong> Treating fundraising mailings as "public education" (program) under FASB ASC 958-720 joint cost allocation standards</li>
+      <li><strong>Capital expense misclassification:</strong> Reporting capital expenditures as program when they primarily serve organizational infrastructure</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part IX: Statement of Functional Expenses (all 26 line items across 3 columns)</li>
+      <li>Part III: Program service accomplishments (narrative descriptions that may not match expense allocations)</li>
+      <li>Schedule M: Non-cash contributions (GIK valuations)</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Program expense ratio above 90% at organizations with significant infrastructure (suspiciously high)</li>
+      <li>Zero or near-zero reported management/general expenses</li>
+      <li>Large GIK amounts on Schedule M without corresponding program distribution evidence</li>
+      <li>Program expense ratio dramatically different from peer organizations</li>
+      <li>Salary allocation to program exceeding 85% without documented time studies</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 6 -->
+  <div class="fraud-type" id="type6">
+    <h3>6. Ghost Employees &amp; Phantom Vendors <span class="severity severity-high">High Prevalence</span></h3>
+    <p><strong>Definition:</strong> Creating fictitious employees on payroll or fictitious vendors in accounts payable to divert funds to the perpetrator.</p>
+
+    <h4>Mechanism</h4>
+    <p>Ghost employee schemes involve adding nonexistent people to payroll and routing their "wages" to the perpetrator's bank account. Phantom vendor schemes create fake companies that submit invoices for goods or services never delivered. Both exploit weak segregation of duties. ACFE data indicates these schemes last a median of 18 months and cost approximately $50,000 before discovery.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Ghost employees:</strong> Fictitious personnel on payroll, former employees still receiving checks, or employees with identical bank accounts</li>
+      <li><strong>Phantom vendors:</strong> Shell companies created by employees to receive payments for fictitious invoices</li>
+      <li><strong>Payroll padding:</strong> Inflating hours, adding unauthorized overtime, or creating unauthorized pay increases</li>
+      <li><strong>Double-dipping:</strong> Employee also receiving vendor payments for the same or overlapping work</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part IX, Line 5: Compensation of current officers/directors/key employees</li>
+      <li>Part IX, Line 7: Other salaries and wages</li>
+      <li>Part IX, Lines 11a-g: Fees for services (may conceal payments to phantom vendors)</li>
+      <li>Part VII: Should list all compensated individuals over threshold</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Employees sharing the same bank account or address</li>
+      <li>Vendor addresses matching employee addresses</li>
+      <li>Vendors with PO Box-only addresses and no web presence</li>
+      <li>Rising payroll costs without corresponding headcount increases</li>
+      <li>Overlapping or invalid Social Security Numbers</li>
+      <li>Employees lacking I-9 forms or background documentation</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 7 -->
+  <div class="fraud-type" id="type7">
+    <h3>7. Real Estate Schemes <span class="severity severity-medium">Medium</span></h3>
+    <p><strong>Definition:</strong> Insiders using organizational real property or real estate transactions to benefit themselves, typically through below-market leases, sweetheart purchases, or property flipping.</p>
+
+    <h4>Mechanism</h4>
+    <p>Insiders lease nonprofit-owned property to themselves or their companies at below-market rates, or steer the organization to purchase or lease property from insider-owned entities at above-market prices. These transactions may be disguised as arm's-length deals but lack independent appraisals or board approval.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Below-market insider leases:</strong> Officers or directors leasing nonprofit property at rates substantially below fair market value</li>
+      <li><strong>Above-market rent payments:</strong> Nonprofit paying above-market rent to an insider-owned property</li>
+      <li><strong>Property flipping:</strong> Insiders purchasing property at low prices then selling to the nonprofit at inflated valuations</li>
+      <li><strong>Construction/renovation kickbacks:</strong> Steering building contracts to insider-related firms at inflated prices</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Schedule L, Part IV: Business transactions with interested persons</li>
+      <li>Part IX, Line 16: Occupancy costs</li>
+      <li>Part X: Balance sheet (land, buildings, equipment)</li>
+      <li>Schedule D, Part VI: Land, buildings, and equipment</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Occupancy costs significantly above or below market rates for the geographic area</li>
+      <li>Property transactions with related parties disclosed on Schedule L</li>
+      <li>Large capital expenditures without corresponding program expansion</li>
+      <li>Property addresses matching officer/director personal addresses</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 8 -->
+  <div class="fraud-type" id="type8">
+    <h3>8. Investment Manipulation &amp; Endowment Raiding <span class="severity severity-high">High Impact</span></h3>
+    <p><strong>Definition:</strong> Mismanagement, diversion, or unauthorized use of investment assets and endowment funds, including steering investment management contracts to unqualified or conflicted advisors.</p>
+
+    <h4>Mechanism</h4>
+    <p>Nonprofits with substantial endowments or investment portfolios are attractive targets for crooked investment advisors and insiders who can siphon funds through excessive fees, unauthorized withdrawals, or Ponzi-style arrangements. Boards with limited financial expertise may defer entirely to a single individual's investment recommendations, creating the conditions for fraud. UPMIFA (Uniform Prudent Management of Institutional Funds Act) governs endowment spending in most states, and violations constitute fiduciary breaches.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Excessive advisor fees:</strong> Investment management fees significantly above market rates, often paid to an insider's firm</li>
+      <li><strong>Endowment corpus invasion:</strong> Spending below the UPMIFA floor without board authorization or legal proceedings</li>
+      <li><strong>Unauthorized investment strategies:</strong> Placing endowment funds in high-risk or illiquid investments outside the organization's investment policy</li>
+      <li><strong>Ponzi-style schemes:</strong> Investment advisors using nonprofit endowment funds in fraudulent investment vehicles</li>
+      <li><strong>Related-party investment vehicles:</strong> Investing endowment in entities owned or controlled by insiders</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part VIII, Lines 3-7: Investment income details</li>
+      <li>Part X: Balance sheet (investments)</li>
+      <li>Schedule D, Part V: Endowment funds</li>
+      <li>Schedule L, Part IV: Business transactions with interested persons (investment advisory fees)</li>
+      <li>Schedule R: Related organizations holding investment assets</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Endowment balance declining faster than payout policy allows</li>
+      <li>Investment returns significantly diverging from benchmark indices</li>
+      <li>Investment management fees exceeding 1.5% of assets under management</li>
+      <li>Absence of written investment policy (Part VI governance questions)</li>
+      <li>Single individual controlling all investment decisions without board oversight</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 9 -->
+  <div class="fraud-type" id="type9">
+    <h3>9. Fiscal Sponsorship Abuse <span class="severity severity-medium">Medium</span></h3>
+    <p><strong>Definition:</strong> Exploiting fiscal sponsorship arrangements to channel tax-deductible contributions to projects, individuals, or for-profit entities that would not independently qualify for tax-exempt status.</p>
+
+    <h4>Mechanism</h4>
+    <p>A legitimate fiscal sponsor provides 501(c)(3) status as an umbrella for mission-aligned projects that lack their own exemption. Abuse occurs when the sponsor functions as a mere conduit, exercising no discretion or control over how funds are used. The IRS may treat such arrangements as "step transactions," disregarding the sponsor's role and declaring that the funder made a direct payment to a non-exempt entity.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Conduit arrangements:</strong> Fiscal sponsor rubber-stamps disbursements without exercising required discretion and control</li>
+      <li><strong>Private benefit channeling:</strong> Using fiscal sponsor to funnel charitable contributions to benefit specific individuals or for-profit companies</li>
+      <li><strong>Model C collapse:</strong> Preapproved grant relationships that function as pass-throughs rather than genuine grantmaking</li>
+      <li><strong>Fee skimming:</strong> Fiscal sponsors charging excessive administrative fees while providing minimal oversight</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Part I, Lines 13-14: Grants and similar amounts paid</li>
+      <li>Schedule I: Grants and other assistance (domestic and foreign)</li>
+      <li>Schedule R: Related organizations</li>
+      <li>Part IX, Line 1: Grants and other assistance to domestic organizations</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Large pass-through amounts with minimal administrative infrastructure</li>
+      <li>Grants to non-501(c)(3) entities without documented discretion and control</li>
+      <li>Fiscal sponsor's mission statement incompatible with sponsored project purposes</li>
+      <li>Single sponsored project representing the vast majority of expenditures</li>
+    </ul>
+  </div>
+
+  <!-- TYPE 10 -->
+  <div class="fraud-type" id="type10">
+    <h3>10. Shell Nonprofit Networks <span class="severity severity-critical">Critical</span></h3>
+    <p><strong>Definition:</strong> Creating multiple related tax-exempt organizations that circulate funds among themselves to obscure the ultimate use of charitable contributions, manufacture the appearance of broad activity, or multiply fundraising capacity.</p>
+
+    <h4>Mechanism</h4>
+    <p>Operators create a cluster of nonprofits with overlapping governance, shared addresses, and interrelated finances. Funds circulate between entities, appearing as "grants" on each organization's 990 while the actual charitable disbursement is minimal. The Cancer Fund of America network (four related sham charities run by the Reynolds family) exemplifies this pattern. Each entity's 990 showed grants to the others, inflating apparent program activity while the real beneficiaries were the family and their professional fundraisers.</p>
+
+    <h4>Variants</h4>
+    <ul class="indicator-list">
+      <li><strong>Circular granting:</strong> Organization A grants to Organization B, which grants to Organization C, which grants back to Organization A, with each counting the transaction as program expense</li>
+      <li><strong>Parallel solicitation:</strong> Multiple related charities soliciting for the same cause, multiplying fundraising capacity while sharing overhead</li>
+      <li><strong>Governance overlap:</strong> Same individuals serving as officers/directors across multiple related organizations</li>
+      <li><strong>Layered pass-throughs:</strong> Multiple layers of organizations between the donor and the ultimate recipient, each extracting fees</li>
+      <li><strong>Supporting organization abuse:</strong> Type III supporting organizations used to circumvent public charity requirements</li>
+    </ul>
+
+    <h4>Where It Hides on the 990</h4>
+    <ul class="indicator-list">
+      <li>Schedule R: Related organizations and unrelated partnerships</li>
+      <li>Part VII: Officers serving across multiple related entities</li>
+      <li>Schedule I: Grants to other organizations (check for circularity)</li>
+      <li>Part IV, Lines 33-38: Trigger questions for Schedule R</li>
+      <li>Schedule A: Public charity vs. private foundation status</li>
+    </ul>
+
+    <h4>Detection Signals</h4>
+    <ul class="indicator-list">
+      <li>Multiple organizations sharing the same address, phone number, or EIN prefix</li>
+      <li>Overlapping boards of directors across related organizations</li>
+      <li>Circular grant patterns visible when comparing 990s across the network</li>
+      <li>Total lack of internet presence for some entities in the network</li>
+      <li>Organizations with similar names soliciting for the same cause</li>
+      <li>Revenue consisting primarily of grants from related entities</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

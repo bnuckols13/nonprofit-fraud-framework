@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5: Investigator Legal Toolkit | Nonprofit Fraud Enforcement</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .sidebar {
+            position: fixed; left: 0; top: 0; width: 280px; height: 100vh; overflow-y: auto;
+            background: #1a1a2e; color: #e0e0e0; padding: 1.5rem 1rem; box-sizing: border-box; font-size: 0.85rem; z-index: 100;
+        }
+        .sidebar h3 { color: #fff; font-size: 0.95rem; margin-top: 1.2rem; margin-bottom: 0.4rem; border-bottom: 1px solid #333; padding-bottom: 0.3rem; }
+        .sidebar a { color: #8cb4ff; text-decoration: none; display: block; padding: 0.2rem 0; line-height: 1.4; }
+        .sidebar a:hover { color: #fff; }
+        .main-content { margin-left: 300px; max-width: 860px; padding: 2rem; }
+        @media print { .sidebar { display: none; } .main-content { margin-left: 0; } }
+        @media (max-width: 900px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+        .tool-box { border: 1px solid #d1d5db; border-radius: 4px; padding: 1rem; margin: 1rem 0; background: #f9fafb; }
+        .tool-box h4 { margin-top: 0; color: #1a365d; }
+    </style>
+</head>
+<body>
+
+<nav class="sidebar">
+    <h2 style="color:#fff; font-size:1.1rem; margin-top:0;"><a href="index.html" style="color:#fff;">Index</a></h2>
+    <h3>Chapters</h3>
+    <a href="01-regulatory-framework.html">1. Regulatory Framework</a>
+    <a href="02-enforcement-mechanisms.html">2. Enforcement Mechanisms</a>
+    <a href="03-landmark-cases.html">3. Landmark Cases</a>
+    <a href="04-enforcement-gaps.html">4. Enforcement Gaps</a>
+    <a href="05-investigator-toolkit.html"><strong>5. Investigator Toolkit</strong></a>
+    <h3>This Chapter</h3>
+    <a href="#irs-tools">IRS Lookup Tools</a>
+    <a href="#form-990">Form 990 Analysis</a>
+    <a href="#state-registries">State Charity Registries</a>
+    <a href="#ag-enforcement">AG Enforcement Databases</a>
+    <a href="#court-records">Court Record Searching</a>
+    <a href="#filing-complaints">Filing Effective Complaints</a>
+    <a href="#watchdog-orgs">Watchdog Organizations</a>
+    <a href="#investigation-workflow">Investigation Workflow</a>
+</nav>
+
+<main class="main-content">
+
+<div class="doc-meta">
+    <h1>Chapter 5: Investigator Legal Toolkit</h1>
+    <p><strong>Date Generated:</strong> April 12, 2026 | <strong>Version:</strong> 1.0</p>
+</div>
+
+<nav>
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#irs-tools">IRS Lookup and Verification Tools</a></li>
+        <li><a href="#form-990">Form 990 Analysis for Investigators</a></li>
+        <li><a href="#state-registries">State Charity Registration Databases</a></li>
+        <li><a href="#ag-enforcement">Attorney General Enforcement Databases</a></li>
+        <li><a href="#court-records">Court Record Searching</a></li>
+        <li><a href="#filing-complaints">Filing Effective Complaints</a></li>
+        <li><a href="#watchdog-orgs">Watchdog Organizations and Rating Services</a></li>
+        <li><a href="#investigation-workflow">Investigation Workflow</a></li>
+    </ul>
+</nav>
+
+<hr>
+
+<h2 id="irs-tools">IRS Lookup and Verification Tools</h2>
+
+<div class="tool-box">
+    <h4>Tax Exempt Organization Search (TEOS)</h4>
+    <p><strong>URL:</strong> <a href="https://apps.irs.gov/app/eos/">https://apps.irs.gov/app/eos/</a></p>
+    <p><strong>What it provides:</strong> Verification of tax-exempt status, determination letters (issued January 1, 2014 and later), effective date of exemption, deductibility of contributions, and filing requirement status.</p>
+    <p><strong>Investigative use:</strong> Confirm that an organization claiming tax-exempt status actually holds it. Check whether status has been automatically revoked for non-filing. Search by organization name, EIN, city, state, or country.</p>
+    <p><strong>Limitation:</strong> Determination letters issued before 2014 require a Form 4506-B request.</p>
+</div>
+
+<div class="tool-box">
+    <h4>Form 990 Access via TEOS</h4>
+    <p><strong>URL:</strong> <a href="https://www.irs.gov/charities-non-profits/tax-exempt-organization-search">https://www.irs.gov/charities-non-profits/tax-exempt-organization-search</a></p>
+    <p><strong>What it provides:</strong> Forms 990, 990-EZ, 990-PF, 990-T, and 990-N received in 2017 or later.</p>
+    <p><strong>Investigative use:</strong> Obtain annual financial returns without requesting them from the organization. Compare filings across years to identify anomalies in revenue, expenses, compensation, and program activities.</p>
+</div>
+
+<div class="tool-box">
+    <h4>TEOS Bulk Data Downloads</h4>
+    <p><strong>URL:</strong> <a href="https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads">https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads</a></p>
+    <p><strong>What it provides:</strong> Machine-readable data files of the exempt organization master file, including EIN, name, ruling date, exempt status, asset amount, and filing requirement code.</p>
+    <p><strong>Investigative use:</strong> Population-level analysis: identifying all organizations in a specific geographic area, subsection, or asset range. Useful for detecting patterns across organizations controlled by the same individuals.</p>
+</div>
+
+<div class="tool-box">
+    <h4>Automatic Revocation List</h4>
+    <p><strong>URL:</strong> Available through TEOS search</p>
+    <p><strong>What it provides:</strong> List of organizations whose tax-exempt status was automatically revoked for failure to file required returns for three consecutive years.</p>
+    <p><strong>Investigative use:</strong> Check whether an organization is currently soliciting donations under a revoked exemption. Organizations that continue to claim tax-exempt status after revocation may be committing fraud.</p>
+</div>
+
+<hr>
+
+<h2 id="form-990">Form 990 Analysis for Investigators</h2>
+
+<h3>Key Sections for Fraud Detection</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Section</th>
+            <th>What to Look For</th>
+            <th>Red Flags</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Part I (Summary)</td>
+            <td>Revenue, expenses, net assets trends</td>
+            <td>Declining program spending as percentage of total; large year-over-year swings</td>
+        </tr>
+        <tr>
+            <td>Part VII (Compensation)</td>
+            <td>Officer/director/key employee compensation</td>
+            <td>Compensation disproportionate to organization size; multiple family members on payroll; compensation above comparable organizations</td>
+        </tr>
+        <tr>
+            <td>Part IX (Functional Expenses)</td>
+            <td>Allocation among program, management, and fundraising</td>
+            <td>Fundraising costs exceeding program spending; unusual allocation ratios; large "other expenses" categories</td>
+        </tr>
+        <tr>
+            <td>Part III (Program Accomplishments)</td>
+            <td>Description of activities and achievements</td>
+            <td>Vague descriptions; no measurable outcomes; claimed activities inconsistent with financial data</td>
+        </tr>
+        <tr>
+            <td>Schedule L (Transactions with Interested Persons)</td>
+            <td>Loans, grants, business transactions with insiders</td>
+            <td>Loans to officers/directors; business transactions at above-market rates; grants to entities controlled by insiders</td>
+        </tr>
+        <tr>
+            <td>Schedule O (Supplemental Information)</td>
+            <td>Additional disclosures and explanations</td>
+            <td>Incomplete or boilerplate responses to governance questions</td>
+        </tr>
+        <tr>
+            <td>Part VI (Governance)</td>
+            <td>Board composition, policies, disclosure practices</td>
+            <td>No independent board members; no conflict of interest policy; no written whistleblower policy; related parties on the board</td>
+        </tr>
+        <tr>
+            <td>Part IV, Line 28a-c</td>
+            <td>Related organizations</td>
+            <td>Complex networks of related entities; transfers between related organizations; organizations with overlapping boards</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Cross-Referencing Strategies</h3>
+<ul>
+    <li><strong>Year-over-year comparison:</strong> Compare 3-5 years of filings for the same organization to identify trends in program spending ratios, compensation growth, and asset changes.</li>
+    <li><strong>Peer comparison:</strong> Compare compensation and spending ratios against organizations of similar size and mission using the IRS bulk data or ProPublica Nonprofit Explorer.</li>
+    <li><strong>Related entity mapping:</strong> Use Schedule R (Related Organizations) and Part IV disclosures to map networks of affiliated organizations. Cross-reference officer/director names across entities.</li>
+    <li><strong>State filing cross-check:</strong> Compare Form 990 data with state charity registration filings for consistency. Discrepancies between federal and state filings can indicate reporting fraud.</li>
+</ul>
+
+<hr>
+
+<h2 id="state-registries">State Charity Registration Databases</h2>
+
+<h3>Major State Databases</h3>
+
+<div class="tool-box">
+    <h4>California: Registry of Charitable Trusts</h4>
+    <p><strong>URL:</strong> <a href="https://oag.ca.gov/charities">https://oag.ca.gov/charities</a></p>
+    <p><strong>Features:</strong> Searchable database of registered charities with filings. Status indicators include "Current," "Delinquent," and "Enforcement Action Pending." Organizations with pending enforcement actions are publicly flagged.</p>
+</div>
+
+<div class="tool-box">
+    <h4>New York: Charities Bureau</h4>
+    <p><strong>URL:</strong> <a href="https://www.charitiesnys.com/RegistrySearch/search_charities.jsp">https://www.charitiesnys.com/RegistrySearch/search_charities.jsp</a></p>
+    <p><strong>Features:</strong> Registry search by name. Pennies for Charity database shows the amount charities raised in fundraiser campaigns. OAG-approved transactions are searchable.</p>
+</div>
+
+<div class="tool-box">
+    <h4>Massachusetts: Public Charities Filing Search</h4>
+    <p><strong>URL:</strong> <a href="https://www.mass.gov/info-details/search-public-charities-filings">https://www.mass.gov/info-details/search-public-charities-filings</a></p>
+    <p><strong>Features:</strong> Search by name, AG registration number, or FEIN. Access annual reports and professional fundraiser filings.</p>
+</div>
+
+<div class="tool-box">
+    <h4>50-State Directory of Charitable Solicitation Authorities</h4>
+    <p><strong>URL:</strong> <a href="https://www.harborcompliance.com/authority/attorney-general-charities">https://www.harborcompliance.com/authority/attorney-general-charities</a></p>
+    <p><strong>Use:</strong> Quick reference to find the charity filing authority in each state. Links to individual state registries and filing offices.</p>
+</div>
+
+<h3>What to Check in State Registries</h3>
+<ul>
+    <li><strong>Registration status:</strong> Is the organization currently registered where it solicits? An organization soliciting in a state where it is not registered may be violating state law.</li>
+    <li><strong>Filing history:</strong> Has the organization filed required annual reports? Gaps in filing may indicate compliance problems.</li>
+    <li><strong>Enforcement actions:</strong> Has the state AG taken any action against the organization? Some states (notably California) publicly flag organizations with pending enforcement actions.</li>
+    <li><strong>Professional solicitor filings:</strong> Has the organization's fundraiser registered in the state? Check fundraising contracts for retention percentages.</li>
+</ul>
+
+<hr>
+
+<h2 id="ag-enforcement">Attorney General Enforcement Databases</h2>
+
+<h3>Finding AG Enforcement Actions</h3>
+<p>There is no unified national database of AG charity enforcement actions. To research enforcement history, you must check each relevant state individually:</p>
+
+<ol>
+    <li><strong>State AG websites:</strong> Most AG offices publish press releases about enforcement actions. Search the AG's press release archive by topic ("charities," "nonprofit," "fraud").</li>
+    <li><strong>State charity registries:</strong> Some registries (California, Massachusetts) flag organizations with pending or completed enforcement actions.</li>
+    <li><strong>Give.org government actions database:</strong> The BBB Wise Giving Alliance maintains a <a href="https://give.org/government-settlement-agreements-and-actions-against-charities">database of government settlement agreements and actions against charities</a>.</li>
+    <li><strong>Court docket searches:</strong> AG enforcement actions filed in state court can be found through state court docket search systems.</li>
+</ol>
+
+<h3>Specific State AG Press Release Archives</h3>
+<ul>
+    <li><strong>New York:</strong> <a href="https://ag.ny.gov/resources/government-organizations/charities-nonprofits-fundraisers">ag.ny.gov/resources/government-organizations/charities-nonprofits-fundraisers</a></li>
+    <li><strong>California:</strong> <a href="https://oag.ca.gov/new-press-categories/charities">oag.ca.gov/new-press-categories/charities</a></li>
+    <li><strong>Massachusetts:</strong> <a href="https://www.mass.gov/orgs/the-attorney-generals-non-profit-organizationspublic-charities-division">mass.gov AG Charities Division</a></li>
+    <li><strong>FTC:</strong> <a href="https://www.ftc.gov/news-events/news/press-releases">ftc.gov/news-events/news/press-releases</a> (filter by "charities" or "nonprofits")</li>
+</ul>
+
+<hr>
+
+<h2 id="court-records">Court Record Searching</h2>
+
+<div class="tool-box">
+    <h4>PACER (Federal Courts)</h4>
+    <p><strong>URL:</strong> <a href="https://pacer.uscourts.gov/">https://pacer.uscourts.gov/</a></p>
+    <p><strong>Cost:</strong> $0.10 per page (first $30/quarter waived for individuals)</p>
+    <p><strong>Use:</strong> Search federal court dockets for nonprofit litigation. FTC enforcement actions, federal fraud cases, and qui tam actions are filed in federal court. Search by party name, case number, or date range.</p>
+</div>
+
+<div class="tool-box">
+    <h4>RECAP Archive (Free Federal Court Documents)</h4>
+    <p><strong>URL:</strong> <a href="https://www.courtlistener.com/recap/">https://www.courtlistener.com/recap/</a></p>
+    <p><strong>Cost:</strong> Free</p>
+    <p><strong>Use:</strong> Searchable collection of millions of PACER documents contributed by RECAP browser extension users. Coverage is incomplete but growing. Operated by the nonprofit Free Law Project.</p>
+</div>
+
+<div class="tool-box">
+    <h4>CourtListener (Free Legal Research)</h4>
+    <p><strong>URL:</strong> <a href="https://www.courtlistener.com/">https://www.courtlistener.com/</a></p>
+    <p><strong>Cost:</strong> Free</p>
+    <p><strong>Use:</strong> Searchable database of legal opinions from federal and state courts. Set up alerts for new opinions involving specific parties or legal issues. Useful for tracking ongoing litigation.</p>
+</div>
+
+<div class="tool-box">
+    <h4>State Court Docket Systems</h4>
+    <p><strong>Varies by state.</strong> Examples:</p>
+    <ul>
+        <li><strong>New York:</strong> eCourts / NYSCEF (nyscef.nycourts.gov)</li>
+        <li><strong>Pennsylvania:</strong> UJS Portal (ujsportal.pacourts.us)</li>
+        <li><strong>California:</strong> Individual county court websites</li>
+    </ul>
+    <p><strong>Use:</strong> Search for state AG enforcement actions, private lawsuits against nonprofits, and probate court proceedings involving charitable trusts.</p>
+</div>
+
+<hr>
+
+<h2 id="filing-complaints">Filing Effective Complaints</h2>
+
+<h3>IRS Form 13909: Maximizing Impact</h3>
+
+<p><strong>Where to file:</strong> Mail to IRS EO Classification, MC 4910DAL, 1100 Commerce Street, Dallas TX 75242-1198, or fax to (214) 413-5415, or email to eoclass@irs.gov.</p>
+
+<p><strong>What makes a complaint effective:</strong></p>
+<ol>
+    <li><strong>Cite specific IRC provisions:</strong> Reference the specific code section violated (e.g., "excess benefit transaction under IRC 4958 involving disqualified person [name]" rather than generic allegations).</li>
+    <li><strong>Identify the organization precisely:</strong> Include the full legal name, EIN (from TEOS or Form 990), address, and website.</li>
+    <li><strong>Name the disqualified persons:</strong> Identify by name and relationship to the organization the individuals who benefited from the alleged violation.</li>
+    <li><strong>Quantify the amounts:</strong> Provide dollar figures for alleged excess benefits, diverted funds, or prohibited transactions. Reference specific Form 990 line items where possible.</li>
+    <li><strong>Attach evidence:</strong> Include copies of relevant Form 990 pages, financial documents, communications, contracts, or other documentary evidence. The IRS is more likely to act on complaints supported by concrete evidence.</li>
+    <li><strong>Explain why it matters:</strong> Briefly explain the impact of the alleged violation on the organization's charitable purpose and beneficiaries.</li>
+</ol>
+
+<p><strong>What to expect:</strong> An acknowledgement letter (if non-anonymous), then silence. The IRS will not provide updates or disclose any actions taken. This is mandated by IRC 6103, not a discretionary choice by IRS staff.</p>
+
+<h3>State AG Complaints: Maximizing Impact</h3>
+<ol>
+    <li><strong>File in every state where the organization solicits.</strong> Multi-state complaints increase the probability that at least one AG will investigate.</li>
+    <li><strong>Reference state-specific violations:</strong> State charity registration noncompliance, failure to register professional solicitors, deceptive solicitation practices.</li>
+    <li><strong>Provide consumer-impact framing:</strong> AGs are consumer protection officials. Frame complaints in terms of harm to donors and beneficiaries, not just technical violations.</li>
+    <li><strong>Coordinate with media:</strong> AG offices are more likely to investigate cases that receive public attention. Journalists covering charity fraud can create the political conditions for AG action.</li>
+</ol>
+
+<h3>Filing Both Simultaneously</h3>
+<p>File with both the IRS (Form 13909) and the relevant state AG(s). The IRS process is opaque but may produce intermediate sanctions or revocation. The AG process is more transparent and may produce visible enforcement more quickly. The two processes are independent and do not interfere with each other.</p>
+
+<hr>
+
+<h2 id="watchdog-orgs">Watchdog Organizations and Rating Services</h2>
+
+<div class="tool-box">
+    <h4>ProPublica Nonprofit Explorer</h4>
+    <p><strong>URL:</strong> <a href="https://projects.propublica.org/nonprofits/">https://projects.propublica.org/nonprofits/</a></p>
+    <p><strong>What it provides:</strong> Searchable database of every Form 990 filed with the IRS since 2013. Machine-readable data extracts. Full PDF copies of filings.</p>
+    <p><strong>Investigative use:</strong> The single best free resource for Form 990 research. Faster and more user-friendly than the IRS TEOS for Form 990 access. Enables comparison across organizations and years.</p>
+</div>
+
+<div class="tool-box">
+    <h4>CharityWatch</h4>
+    <p><strong>URL:</strong> <a href="https://www.charitywatch.org/">https://www.charitywatch.org/</a></p>
+    <p><strong>What it provides:</strong> Independent ratings of large charities. Investigative reporting on charity fraud and mismanagement (e.g., extensive Kars4Kids coverage).</p>
+    <p><strong>Investigative use:</strong> CharityWatch's blog and investigative reports identify organizations with financial practices that warrant scrutiny. Their methodology accounts for joint cost allocation and related-party transactions that standard Form 990 analysis may miss.</p>
+</div>
+
+<div class="tool-box">
+    <h4>BBB Wise Giving Alliance (Give.org)</h4>
+    <p><strong>URL:</strong> <a href="https://give.org">https://give.org</a></p>
+    <p><strong>What it provides:</strong> Evaluations against BBB charity standards. Database of government settlement agreements and enforcement actions against charities.</p>
+</div>
+
+<div class="tool-box">
+    <h4>GuideStar (Candid)</h4>
+    <p><strong>URL:</strong> <a href="https://www.guidestar.org/">https://www.guidestar.org/</a></p>
+    <p><strong>What it provides:</strong> Comprehensive nonprofit database with financial data, Form 990s, and supplemental information provided by organizations. Free basic access; premium tiers for research.</p>
+</div>
+
+<div class="tool-box">
+    <h4>Open990</h4>
+    <p><strong>URL:</strong> <a href="https://www.open990.org/">https://www.open990.org/</a></p>
+    <p><strong>What it provides:</strong> Machine-readable Form 990 data derived from IRS e-file XML. Enables programmatic analysis of large datasets.</p>
+</div>
+
+<hr>
+
+<h2 id="investigation-workflow">Investigation Workflow</h2>
+
+<h3>Step 1: Verify Exempt Status and Identify the Organization</h3>
+<ul>
+    <li>Search TEOS for the organization's EIN, ruling date, exempt subsection, and filing requirement.</li>
+    <li>Confirm the organization has not been automatically revoked.</li>
+    <li>Identify the state of incorporation and states where the organization solicits.</li>
+</ul>
+
+<h3>Step 2: Obtain and Analyze Financial Returns</h3>
+<ul>
+    <li>Download 3-5 years of Form 990 filings from ProPublica Nonprofit Explorer or TEOS.</li>
+    <li>Analyze compensation (Part VII), functional expenses (Part IX), related-party transactions (Schedule L), and related organizations (Schedule R).</li>
+    <li>Calculate program spending ratio, fundraising efficiency, and compensation as a percentage of revenue.</li>
+    <li>Identify anomalies and red flags using the table above.</li>
+</ul>
+
+<h3>Step 3: Check State Registration and Enforcement History</h3>
+<ul>
+    <li>Search the charity registration database in every state where the organization solicits.</li>
+    <li>Check for delinquent filings, enforcement actions, or registration gaps.</li>
+    <li>Search AG press release archives for prior enforcement activity.</li>
+    <li>Check the BBB/Give.org government actions database.</li>
+</ul>
+
+<h3>Step 4: Search Court Records</h3>
+<ul>
+    <li>Search PACER and RECAP for federal litigation involving the organization.</li>
+    <li>Search relevant state court docket systems.</li>
+    <li>Set up CourtListener alerts for new filings.</li>
+</ul>
+
+<h3>Step 5: Map Relationships and Networks</h3>
+<ul>
+    <li>Use Form 990 officer/director listings to identify individuals controlling the organization.</li>
+    <li>Cross-reference those names against other organizations in TEOS and ProPublica.</li>
+    <li>Map related organizations using Schedule R disclosures.</li>
+    <li>Check state corporate records for additional entities controlled by the same individuals.</li>
+</ul>
+
+<h3>Step 6: File Complaints (if warranted)</h3>
+<ul>
+    <li>File IRS Form 13909 with specific evidence and legal theories.</li>
+    <li>File simultaneous complaints with all relevant state AGs.</li>
+    <li>Consider whether the facts support a False Claims Act qui tam action (if federal funds are involved).</li>
+    <li>Consider whether the Taxpayer First Act whistleblower provisions apply (if the source is an organizational insider).</li>
+</ul>
+
+<h3>Step 7: Document and Preserve Evidence</h3>
+<ul>
+    <li>Archive all Form 990 filings, state registration documents, and court filings.</li>
+    <li>Capture and preserve web pages (solicitation materials, program descriptions, donor communications).</li>
+    <li>Maintain a chronological evidence log with source attribution.</li>
+    <li>Secure communications with sources using appropriate methods.</li>
+</ul>
+
+</main>
+</body>
+</html>

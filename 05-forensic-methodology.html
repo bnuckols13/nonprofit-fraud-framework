@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensic Methodology - Nonprofit Financial Forensics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: #1a1a2e; color: #e0e0e0; padding: 2rem 1.2rem;
+    overflow-y: auto; box-sizing: border-box; z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.9rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 950px; }
+  .phase {
+    background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+    padding: 2rem; margin: 2rem 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .phase::before {
+    content: attr(data-phase);
+    position: absolute; top: -12px; left: 20px;
+    background: #1a1a2e; color: #4fc3f7; padding: 2px 12px;
+    border-radius: 3px; font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .phase h3 { margin-top: 0.5rem; color: #1a1a2e; }
+  .step { margin: 1rem 0; padding-left: 1.5rem; border-left: 3px solid #e0e0e0; }
+  .step h4 { margin-bottom: 0.3rem; color: #333; }
+  .step p { margin-top: 0.2rem; font-size: 0.95rem; }
+  .tool-tag { display: inline-block; background: #e8eaf6; color: #1a1a2e; padding: 1px 6px; border-radius: 3px; font-size: 0.8rem; margin: 1px; }
+  .output-box { background: #f5f5f5; border-left: 3px solid #4fc3f7; padding: 0.8rem 1rem; margin: 0.8rem 0; font-size: 0.9rem; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
+  .checklist li::before { content: "\2610"; position: absolute; left: 0; color: #666; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } }
+  @media (max-width: 768px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Nonprofit Forensics</h2>
+  <a href="index.html">Overview</a>
+  <div class="nav-section">Framework</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html" class="active">5. Forensic Methodology</a>
+  <a href="06-sources.html">6. Sources &amp; Gaps</a>
+  <a href="07-pattern-analysis.html">7. Pattern Analysis</a>
+</nav>
+
+<div class="main-content">
+  <div class="doc-meta">
+    <strong>Chapter 5: Recommended Forensic Methodology</strong><br>
+    Nonprofit Financial Forensics Framework<br>
+    Generated: April 12, 2026 | v1.0
+  </div>
+
+  <h1>Systematic Fraud Screening Process for Nonprofit Organizations</h1>
+
+  <nav>
+    <h4>Table of Contents</h4>
+    <ul>
+      <li><a href="#phase1">Phase 1: Remote Screening (990 Only)</a></li>
+      <li><a href="#phase2">Phase 2: Enhanced Review (Multi-Year + External)</a></li>
+      <li><a href="#phase3">Phase 3: Deep Forensic Investigation</a></li>
+      <li><a href="#phase4">Phase 4: Analytical Techniques</a></li>
+      <li><a href="#phase5">Phase 5: Reporting &amp; Referral</a></li>
+      <li><a href="#tools">Data Sources &amp; Tools</a></li>
+    </ul>
+  </nav>
+
+  <blockquote>
+    This methodology proceeds from least to most invasive. Phase 1 can be conducted entirely from publicly available 990 data. Each subsequent phase requires additional access and resources. The decision to proceed from one phase to the next should be driven by the composite risk score from Chapter 3.
+  </blockquote>
+
+  <!-- PHASE 1 -->
+  <div class="phase" data-phase="Phase 1" id="phase1">
+    <h3>Remote Screening: Single-Year 990 Analysis</h3>
+    <p><strong>Time Required:</strong> 30-60 minutes per organization<br>
+    <strong>Data Required:</strong> Current year Form 990 (publicly available)<br>
+    <strong>Purpose:</strong> Rapid triage to determine whether enhanced review is warranted</p>
+
+    <div class="step">
+      <h4>Step 1.1: Obtain the 990</h4>
+      <p>Download the most recent Form 990 from ProPublica Nonprofit Explorer, GuideStar/Candid, or the IRS Tax Exempt Organization Search (TEOS). Note the filing date and fiscal year.</p>
+      <p><span class="tool-tag">ProPublica Nonprofit Explorer</span> <span class="tool-tag">GuideStar/Candid</span> <span class="tool-tag">IRS TEOS</span></p>
+    </div>
+
+    <div class="step">
+      <h4>Step 1.2: Calculate Core Ratios</h4>
+      <p>From the single 990, calculate all ratios from Chapter 3:</p>
+      <ul class="checklist">
+        <li>Program expense ratio (Part IX, Col B / Col A, Line 25)</li>
+        <li>Fundraising efficiency (Part IX, Col C / Part I, Line 8)</li>
+        <li>CEO compensation ratio (Part VII total / Part IX Line 25)</li>
+        <li>Working capital (Part X current assets / monthly expenses)</li>
+        <li>GIK concentration (Schedule M total / Part I Line 8)</li>
+        <li>Revenue concentration (largest source / Part I Line 12)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 1.3: Governance Quick-Check</h4>
+      <p>Review Part VI governance questions. Count "No" answers on Lines 6, 8a, 11a, 12a, 12c, 13, and 15a-b. Each "No" contributes to governance risk.</p>
+      <ul class="checklist">
+        <li>Independent board majority? (Line 6)</li>
+        <li>Minutes documenting decisions? (Line 8a)</li>
+        <li>990 reviewed by board before filing? (Line 11a)</li>
+        <li>Written conflict-of-interest policy? (Line 12a)</li>
+        <li>COI policy monitored and enforced? (Line 12c)</li>
+        <li>Written whistleblower policy? (Line 13)</li>
+        <li>Compensation review process? (Lines 15a-b)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 1.4: Schedule Trigger Review</h4>
+      <p>Check Part IV for "Yes" answers triggering Schedules L, G, M, and R. Each triggers deeper review:</p>
+      <ul class="checklist">
+        <li>Schedule L triggered? (Part IV, Lines 25-28) -> Self-dealing investigation</li>
+        <li>Schedule G triggered? (Part IV, Line 17) -> Fundraising efficiency analysis</li>
+        <li>Schedule M triggered? (Part IV, Line 29) -> GIK valuation scrutiny</li>
+        <li>Schedule R triggered? (Part IV, Lines 33-38) -> Network mapping</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 1.5: Compute Composite Risk Score</h4>
+      <p>Apply the weighted scoring model from Chapter 3. If the score falls in the "Moderate" range (9-18) or above, proceed to Phase 2.</p>
+    </div>
+
+    <div class="output-box">
+      <strong>Phase 1 Output:</strong> Single-page risk assessment with composite score, ratio calculations, and recommendation (clear / enhanced review / investigation).
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase" data-phase="Phase 2" id="phase2">
+    <h3>Enhanced Review: Multi-Year Trend Analysis + External Data</h3>
+    <p><strong>Time Required:</strong> 2-4 hours per organization<br>
+    <strong>Data Required:</strong> 3-5 years of 990s + state charity registration filings + public records<br>
+    <strong>Purpose:</strong> Identify trends, anomalies, and external contradictions that a single-year snapshot misses</p>
+
+    <div class="step">
+      <h4>Step 2.1: Multi-Year 990 Trend Analysis</h4>
+      <p>Pull 3-5 years of 990s. Build a spreadsheet tracking all key line items across years. Calculate year-over-year variance for each item against the thresholds in Chapter 3.</p>
+      <ul class="checklist">
+        <li>Revenue trend (total, contributions, grants, program service)</li>
+        <li>Expense trend (total, program, admin, fundraising)</li>
+        <li>Compensation trend (officer comp, total comp, headcount)</li>
+        <li>Balance sheet trend (cash, investments, net assets)</li>
+        <li>Ratio trend (program %, fundraising efficiency, CEO comp %)</li>
+        <li>Part IV answer changes (did any answers flip from "No" to "Yes" or vice versa?)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 2.2: State Charity Registration Review</h4>
+      <p>Check the organization's state charity registration filings. Many states require separate financial disclosures that can be compared to 990 data. Look for discrepancies between state filings and federal 990.</p>
+      <p><span class="tool-tag">State AG Charity Search</span> <span class="tool-tag">Multi-State Filer Project</span></p>
+    </div>
+
+    <div class="step">
+      <h4>Step 2.3: Officer/Director Background Research</h4>
+      <p>Identify all individuals listed in Part VII. For each:</p>
+      <ul class="checklist">
+        <li>Search for appearances on other nonprofits' 990s (multi-entity involvement)</li>
+        <li>Check for business relationships with organization's vendors</li>
+        <li>Search state corporate records for entities at the same address</li>
+        <li>Look for litigation history (state/federal court records)</li>
+        <li>Examine LinkedIn/professional profiles for undisclosed conflicts</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 2.4: Peer Comparison</h4>
+      <p>Identify 3-5 peer organizations (same mission, geography, and budget range) and compare key ratios. Significant deviation from peers in any direction warrants explanation.</p>
+      <p><span class="tool-tag">GuideStar/Candid</span> <span class="tool-tag">Charity Navigator</span> <span class="tool-tag">CharityWatch</span></p>
+    </div>
+
+    <div class="step">
+      <h4>Step 2.5: Solicitation Material Review</h4>
+      <p>Collect the organization's fundraising materials, website, and advertising. Compare stated purpose and beneficiary claims with:</p>
+      <ul class="checklist">
+        <li>Part III program service accomplishments</li>
+        <li>Schedule I grant recipients</li>
+        <li>Schedule R related organizations receiving funds</li>
+        <li>Geographic distribution of actual services vs. solicitation claims</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 2.6: Audited Financial Statement Review</h4>
+      <p>If available (required for organizations spending $750K+ in federal awards under Uniform Guidance), obtain the audited financial statements. Compare:</p>
+      <ul class="checklist">
+        <li>Audited figures vs. 990 figures (they should match but sometimes diverge)</li>
+        <li>Audit opinion (qualified, adverse, going concern?)</li>
+        <li>Management letter findings</li>
+        <li>Notes to financial statements (related-party disclosures, contingencies)</li>
+      </ul>
+    </div>
+
+    <div class="output-box">
+      <strong>Phase 2 Output:</strong> Multi-year trend report, peer comparison, officer background summaries, solicitation-to-disbursement comparison, and updated risk score with trend adjustments. If risk remains elevated, proceed to Phase 3.
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase" data-phase="Phase 3" id="phase3">
+    <h3>Deep Forensic Investigation</h3>
+    <p><strong>Time Required:</strong> 20-100+ hours<br>
+    <strong>Data Required:</strong> Internal financial records (bank statements, general ledger, vendor files, payroll records, board minutes)<br>
+    <strong>Purpose:</strong> Confirm or refute fraud hypotheses developed in Phases 1-2. Build evidentiary record for enforcement referral.</p>
+
+    <div class="step">
+      <h4>Step 3.1: Define the Mandate</h4>
+      <p>Before examining records, define the specific fraud hypotheses to be tested. Each hypothesis should specify the fraud type, the suspected perpetrator(s), the estimated scope, and the evidence required to confirm or refute. Do not begin data collection without a clear mandate.</p>
+    </div>
+
+    <div class="step">
+      <h4>Step 3.2: Bank Record Analysis</h4>
+      <p>Obtain all bank, investment, and credit card statements for the investigation period. Analyze at the transaction level:</p>
+      <ul class="checklist">
+        <li>Payer/payee identification for all transactions</li>
+        <li>Payments to entities not reflected in the general ledger</li>
+        <li>Cash withdrawals exceeding normal patterns</li>
+        <li>Wire transfers to unusual destinations</li>
+        <li>Deposits that don't match revenue records</li>
+        <li>Dual-signature requirements: are they being followed?</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 3.3: Vendor File Examination</h4>
+      <p>Pull the complete vendor master file. For each vendor receiving significant payments:</p>
+      <ul class="checklist">
+        <li>Verify the vendor exists (physical address, website, phone)</li>
+        <li>Cross-reference vendor addresses against employee/officer addresses</li>
+        <li>Cross-reference vendor bank account information against employee/officer accounts</li>
+        <li>Examine invoice patterns (round numbers, sequential invoice numbers, consistent amounts)</li>
+        <li>Verify goods/services were actually received</li>
+        <li>Check vendor ownership through state corporate records</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 3.4: Payroll Verification</h4>
+      <p>Reconcile the payroll register against:</p>
+      <ul class="checklist">
+        <li>W-2s and 1099s filed with the IRS</li>
+        <li>I-9 employment verification forms</li>
+        <li>Physical presence verification (do all employees actually work there?)</li>
+        <li>Bank account destination for direct deposits (shared accounts?)</li>
+        <li>SSN validation (overlapping, invalid, or sequential SSNs)</li>
+        <li>Supervisor verification (does each employee have a reporting relationship?)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 3.5: Restricted Fund Tracing</h4>
+      <p>For organizations with restricted grants or donor-restricted funds:</p>
+      <ul class="checklist">
+        <li>Obtain all grant agreements and donor restriction documentation</li>
+        <li>Map the flow of restricted funds from receipt to expenditure</li>
+        <li>Verify that each restricted dollar was spent on its designated purpose</li>
+        <li>Compare grant reports filed with funders to internal accounting records</li>
+        <li>Check for timing manipulation (spending restricted funds before the restriction period)</li>
+        <li>Verify restricted fund balances on the balance sheet match actual bank balances</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 3.6: Board Minutes and Governance Review</h4>
+      <p>Examine board meeting minutes, committee minutes, and executive session records:</p>
+      <ul class="checklist">
+        <li>Were related-party transactions disclosed and approved by disinterested parties?</li>
+        <li>Was compensation reviewed using comparable data?</li>
+        <li>Were investment decisions approved with documented due diligence?</li>
+        <li>Were audit findings addressed?</li>
+        <li>Do minutes reflect actual governance or rubber-stamping?</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>Step 3.7: Subject and Witness Interviews</h4>
+      <p>Conduct structured interviews with key personnel. Interview in order of distance from the suspected fraud (peripheral staff first, then closer, then subjects last). Document all interviews contemporaneously.</p>
+    </div>
+
+    <div class="output-box">
+      <strong>Phase 3 Output:</strong> Forensic investigation report with findings organized by fraud hypothesis, supporting evidence, quantification of losses, and recommendations for corrective action or enforcement referral.
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase" data-phase="Phase 4" id="phase4">
+    <h3>Analytical Techniques</h3>
+    <p>Apply these quantitative methods to financial data obtained in Phase 3.</p>
+
+    <div class="step">
+      <h4>4.1: Vertical Analysis</h4>
+      <p>Express every line item as a percentage of a base figure (total revenue for income statement items; total assets for balance sheet items). Compare percentages across years and against peer organizations. Shifts in percentage composition reveal changing allocation patterns.</p>
+    </div>
+
+    <div class="step">
+      <h4>4.2: Horizontal Analysis</h4>
+      <p>Compare every line item year-over-year, calculating both dollar change and percentage change. Flag items exceeding the variance thresholds from Chapter 3. Focus investigation on the largest percentage changes, not the largest dollar changes.</p>
+    </div>
+
+    <div class="step">
+      <h4>4.3: Benford's Law Testing</h4>
+      <p>Apply Benford's first-digit and first-two-digit analysis to:</p>
+      <ul>
+        <li>General ledger journal entries</li>
+        <li>Check amounts</li>
+        <li>Vendor invoice amounts</li>
+        <li>Expense reimbursement amounts</li>
+        <li>Credit card transactions</li>
+      </ul>
+      <p>Use MAD, Z-statistics, and Chi-square tests to quantify conformity. Non-conforming distributions warrant deeper transaction-level review. First-two-digit analysis is particularly effective at detecting threshold manipulation (entries clustered just below approval limits).</p>
+    </div>
+
+    <div class="step">
+      <h4>4.4: Ratio Analysis</h4>
+      <p>Calculate and track all ratios from Chapter 3 across the investigation period. Plot trends. Look for inflection points that correlate with personnel changes, vendor additions, or governance shifts.</p>
+    </div>
+
+    <div class="step">
+      <h4>4.5: Network Mapping</h4>
+      <p>Use data visualization to map relationships between:</p>
+      <ul>
+        <li>The organization and its officers/directors</li>
+        <li>Officers/directors and their other organizational affiliations</li>
+        <li>The organization and its vendors</li>
+        <li>Vendors and officers/directors (shared addresses, phone numbers, bank accounts)</li>
+        <li>Related organizations on Schedule R</li>
+        <li>Grant recipients on Schedule I</li>
+      </ul>
+      <p>Network mapping often reveals hidden relationships that individual document review misses. The Cancer Fund of America network and the Kars4Kids/Oorah relationship become immediately visible when mapped.</p>
+    </div>
+
+    <div class="step">
+      <h4>4.6: Journal Entry Testing</h4>
+      <p>Examine general ledger entries for:</p>
+      <ul>
+        <li>Entries made after business hours or on weekends/holidays</li>
+        <li>Entries without adequate descriptions or documentation</li>
+        <li>Entries just below authorization thresholds</li>
+        <li>Round-number entries (indicating estimates rather than actual transactions)</li>
+        <li>Entries made by individuals outside their normal areas of responsibility</li>
+        <li>Entries with unusual account combinations (debit to expense, credit to asset)</li>
+        <li>Reversing entries followed by re-entries at different amounts</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h4>4.7: Summation Analysis</h4>
+      <p>Sort all transactions by amount, largest to smallest. The top 1% of transactions by dollar value typically represent 50-70% of total expenditure. Review each of these transactions individually. Fraud often concentrates in the largest transactions, which are paradoxically less scrutinized than small transactions in organizations with weak controls.</p>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase" data-phase="Phase 5" id="phase5">
+    <h3>Reporting &amp; Referral</h3>
+
+    <div class="step">
+      <h4>5.1: Forensic Report Structure</h4>
+      <p>The final report should follow this structure:</p>
+      <ol>
+        <li><strong>Executive Summary:</strong> Nature, scope, and estimated financial impact of findings</li>
+        <li><strong>Engagement Mandate:</strong> Who engaged the investigator and what questions were posed</li>
+        <li><strong>Methodology:</strong> Data sources, analytical techniques, time period covered, limitations</li>
+        <li><strong>Findings:</strong> Organized by fraud hypothesis, with evidence citations for each finding</li>
+        <li><strong>Quantification:</strong> Dollar amount of identified losses, restitution potential</li>
+        <li><strong>Conclusions:</strong> Whether each fraud hypothesis is confirmed, refuted, or indeterminate</li>
+        <li><strong>Recommendations:</strong> Corrective actions, governance reforms, enforcement referrals</li>
+        <li><strong>Exhibits:</strong> Supporting schedules, charts, network maps, timeline</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h4>5.2: Referral Channels</h4>
+      <p>Depending on findings, refer to one or more of the following:</p>
+      <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+        <thead><tr><th style="background:#1a1a2e;color:#fff;padding:0.5rem;text-align:left;">Authority</th><th style="background:#1a1a2e;color:#fff;padding:0.5rem;text-align:left;">Jurisdiction</th><th style="background:#1a1a2e;color:#fff;padding:0.5rem;text-align:left;">When to Refer</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">IRS EO Examinations</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Tax-exempt status; excess benefit transactions</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Excess benefit, false 990 reporting, private inurement</td></tr>
+          <tr><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">State AG Charitable Trust Division</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">State charity registration; fiduciary duty</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Self-dealing, misuse of charitable assets, governance failures</td></tr>
+          <tr><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">FTC</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Deceptive trade practices</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Fraudulent solicitation, telemarketing fraud</td></tr>
+          <tr><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Federal OIG (relevant agency)</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Federal grant funds</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Grant diversion, false claims related to federal funding</td></tr>
+          <tr><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">US Attorney / DOJ</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Federal criminal jurisdiction</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Wire fraud, mail fraud, money laundering, tax fraud</td></tr>
+          <tr><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Local District Attorney</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">State criminal jurisdiction</td><td style="padding:0.5rem;border-bottom:1px solid #e0e0e0;">Theft, embezzlement, fraud under state law</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="phase" data-phase="Reference" id="tools">
+    <h3>Data Sources &amp; Tools</h3>
+
+    <h4>Publicly Available 990 Data</h4>
+    <ul>
+      <li><strong>ProPublica Nonprofit Explorer</strong> (projects.propublica.org/nonprofits) - searchable database of all 990 filings, machine-readable XML</li>
+      <li><strong>GuideStar/Candid</strong> (candid.org) - 990 images and data, plus organizational profiles</li>
+      <li><strong>IRS Tax Exempt Organization Search</strong> (apps.irs.gov/app/eos) - official IRS database, includes revocation data</li>
+      <li><strong>IRS 990 Bulk Data</strong> (AWS S3 open data) - complete machine-readable dataset for bulk analysis</li>
+      <li><strong>Open990</strong> - parsed 990 data in structured formats</li>
+    </ul>
+
+    <h4>Watchdog &amp; Rating Organizations</h4>
+    <ul>
+      <li><strong>CharityWatch</strong> (charitywatch.org) - independent ratings recalculating functional expense ratios</li>
+      <li><strong>Charity Navigator</strong> (charitynavigator.org) - ratings based on 990 data</li>
+      <li><strong>BBB Wise Giving Alliance</strong> (give.org) - standards-based evaluations</li>
+    </ul>
+
+    <h4>State-Level Data</h4>
+    <ul>
+      <li><strong>State AG Charity Search tools</strong> - vary by state; most states maintain searchable databases of registered charities</li>
+      <li><strong>State corporate/LLC records</strong> - Secretary of State databases for verifying vendor existence and ownership</li>
+      <li><strong>State court records</strong> - litigation history for officers and the organization</li>
+    </ul>
+
+    <h4>Analytical Tools</h4>
+    <ul>
+      <li><strong>Benford's Law analysis</strong> - R libraries (benford.analysis), Python packages, Excel templates</li>
+      <li><strong>Network visualization</strong> - Gephi, Neo4j, or similar graph databases for mapping entity relationships</li>
+      <li><strong>Data analytics platforms</strong> - ACL/Galvanize, IDEA, or custom SQL/Python scripts for journal entry testing</li>
+      <li><strong>OSINT tools</strong> - OpenCorporates, SEC EDGAR, PACER, for cross-referencing entity information</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

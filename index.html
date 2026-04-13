@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonprofit Fraud Investigation Framework</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 2rem 1.2rem;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 100;
+  }
+  .nav-sidebar h2 {
+    color: #fff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #333;
+  }
+  .nav-sidebar a {
+    display: block;
+    color: #aaa;
+    text-decoration: none;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section {
+    margin-top: 1.2rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #2a2a3e;
+  }
+  .main-content {
+    margin-left: 300px;
+    padding: 2rem 3rem;
+    max-width: 900px;
+  }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .chapter-card {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .chapter-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .chapter-card a {
+    text-decoration: none;
+    color: var(--accent, #2c5282);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .chapter-card a:hover { text-decoration: underline; }
+  .chapter-card p {
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.5;
+  }
+  .part-header {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent, #2c5282);
+  }
+  .part-header h2 {
+    font-size: 1.2rem;
+    color: var(--accent, #2c5282);
+    margin: 0;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .stat-box {
+    background: #f0f4f8;
+    border-radius: 6px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .stat-box .number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent, #2c5282);
+    display: block;
+  }
+  .stat-box .label {
+    font-size: 0.8rem;
+    color: #555;
+    margin-top: 0.3rem;
+  }
+  .key-finding {
+    background: #fff;
+    border-left: 3px solid var(--accent, #2c5282);
+    padding: 0.8rem 1.2rem;
+    margin: 0.6rem 0;
+    font-size: 0.92rem;
+  }
+  @media print {
+    .nav-sidebar { display: none; }
+    .main-content { margin-left: 0; }
+  }
+  @media (max-width: 900px) {
+    .nav-sidebar { display: none; }
+    .main-content { margin-left: 0; padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Fraud Investigation Framework</h2>
+
+  <div class="nav-section">Part I: Financial Forensics</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+
+  <div class="nav-section">Part II: Legal &amp; Regulatory</div>
+  <a href="06-regulatory-framework.html">6. Regulatory Framework</a>
+  <a href="07-enforcement-mechanisms.html">7. Enforcement Mechanisms</a>
+  <a href="08-landmark-cases.html">8. Landmark Cases</a>
+  <a href="09-enforcement-gaps.html">9. Enforcement Gaps</a>
+  <a href="10-investigator-toolkit.html">10. Investigator Toolkit</a>
+
+  <div class="nav-section">Part III: Evaluation</div>
+  <a href="11-mhees-evaluation.html">11. MHEES Source Evaluation</a>
+  <a href="12-adversarial-review.html">12. Adversarial Review</a>
+  <a href="13-pattern-analysis.html">13. Pattern Analysis</a>
+  <a href="14-scoop-analysis.html">14. Scoop Analysis</a>
+
+  <div class="nav-section">Part IV: Reference</div>
+  <a href="15-sources.html">15. Sources &amp; Bibliography</a>
+  <a href="16-data-sources.html">16. Data Sources &amp; APIs</a>
+</nav>
+
+<div class="main-content">
+
+<div class="doc-meta">
+  <h1>Nonprofit Fraud Investigation Framework</h1>
+  <p>Memory Hole / Hesitation Media</p>
+  <p>Generated: April 12, 2026 | Version 1.0 | MHEES v0.2 Protocol</p>
+</div>
+
+<p>A systematic methodology for detecting fraud, self-dealing, and financial misconduct in US tax-exempt organizations. This framework combines forensic accounting methods, legal analysis, quantitative screening, and OSINT techniques into a reusable investigation pipeline built on publicly available data.</p>
+
+<div class="stat-grid">
+  <div class="stat-box">
+    <span class="number">16</span>
+    <span class="label">Chapters</span>
+  </div>
+  <div class="stat-box">
+    <span class="number">47</span>
+    <span class="label">Findings Evaluated (MHEES)</span>
+  </div>
+  <div class="stat-box">
+    <span class="number">10</span>
+    <span class="label">Fraud Types Cataloged</span>
+  </div>
+  <div class="stat-box">
+    <span class="number">8</span>
+    <span class="label">Landmark Cases Analyzed</span>
+  </div>
+  <div class="stat-box">
+    <span class="number">25+</span>
+    <span class="label">Data Sources Mapped</span>
+  </div>
+  <div class="stat-box">
+    <span class="number">12</span>
+    <span class="label">Cross-Case Patterns</span>
+  </div>
+</div>
+
+<h2>Key Findings</h2>
+
+<div class="key-finding">
+  <strong>990 indicators were visible 5-7 years before enforcement</strong> in every major case studied. The enforcement lag is a structural feature, not an anomaly. Average gap: 6.1 years.
+</div>
+<div class="key-finding">
+  <strong>IRS enforcement has functionally collapsed.</strong> The Exempt Organizations Division lost 38% of staff (2010-2018), examines less than 1% of filers, and converts only 0.15% of complaints to investigations.
+</div>
+<div class="key-finding">
+  <strong>Governance concentration is the universal precondition for fraud.</strong> Every major case involved a single individual or small group controlling finances without independent oversight.
+</div>
+<div class="key-finding">
+  <strong>The composite risk scoring model is original.</strong> No published tool combines weighted forensic indicators (9 factors, 0-40 scale) for nonprofit fraud screening at population scale. 301,484 organizations have been scored.
+</div>
+<div class="key-finding">
+  <strong>Forensic population-scale screening is an unoccupied niche.</strong> Data access (ProPublica, IRS) and rating (Charity Navigator, CharityWatch) are occupied. Automated forensic detection at scale is not.
+</div>
+
+<div class="part-header"><h2>Part I: Financial Forensics</h2></div>
+<div class="chapter-grid">
+  <div class="chapter-card">
+    <a href="01-fraud-typology.html">Chapter 1: Fraud Typology</a>
+    <p>Ten-category taxonomy: compensation abuse, self-dealing, grant diversion, fundraising fraud, program inflation, ghost employees, real estate schemes, investment manipulation, fiscal sponsorship abuse, shell networks. Each with mechanism, variants, 990 locations, and detection signals.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="02-990-red-flag-matrix.html">Chapter 2: 990 Red Flag Matrix</a>
+    <p>Line-item-by-line-item mapping across Part I, IV, VI, VII, IX, X and Schedules A, B, G, J, L, M, O, R. Master cross-reference linking each fraud type to primary/secondary 990 locations.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="03-quantitative-thresholds.html">Chapter 3: Quantitative Thresholds</a>
+    <p>Nine indicators with zone-based thresholds (green/amber/red): program expense ratio, fundraising efficiency, CEO compensation ratio, revenue concentration, working capital, growth rate anomalies, YoY variance, Benford's Law conformity, and weighted composite risk score (0-40).</p>
+  </div>
+  <div class="chapter-card">
+    <a href="04-case-studies.html">Chapter 4: Case Studies</a>
+    <p>Forensic analysis of seven cases (Cancer Fund of America, Trump Foundation, NRA, WWP, Central Asia Institute, Kars4Kids, Women's Cancer Fund). Scheme mechanics, 990 indicators present before enforcement, and cross-case patterns.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="05-forensic-methodology.html">Chapter 5: Forensic Methodology</a>
+    <p>Five-phase screening: remote 990 screening (30 min) through deep forensic investigation (100+ hours). Benford's Law testing, vendor cross-referencing, journal entry analysis, network mapping, and referral channels.</p>
+  </div>
+</div>
+
+<div class="part-header"><h2>Part II: Legal &amp; Regulatory Framework</h2></div>
+<div class="chapter-grid">
+  <div class="chapter-card">
+    <a href="06-regulatory-framework.html">Chapter 6: Regulatory Framework</a>
+    <p>IRS EO authority, IRC 4958 intermediate sanctions, private foundation rules (4940-4948), state AG authority, cy pres doctrine, FTC jurisdiction, state registration, UBIT, federal criminal provisions.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="07-enforcement-mechanisms.html">Chapter 7: Enforcement Mechanisms</a>
+    <p>Form 13909 process, state AG complaints, whistleblower provisions, FTC enforcement, congressional oversight, private lawsuits and standing limitations, qui tam actions, comparative effectiveness.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="08-landmark-cases.html">Chapter 8: Landmark Cases</a>
+    <p>Eight cases analyzed: Telemarketing Associates, United Cancer Council, Trump Foundation, NRA, Cancer Fund of America, Bishop Estate, Grassley investigation, Kars4Kids. Legal theory, outcome, precedent.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="09-enforcement-gaps.html">Chapter 9: Enforcement Gaps</a>
+    <p>Ten gap areas rated by severity (2 critical, 3 high, 5 moderate). IRS capacity collapse, DAF oversight vacuum, c4 dark money moratorium, fiscal sponsorship ambiguity, DOGE-era threats.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="10-investigator-toolkit.html">Chapter 10: Investigator Toolkit</a>
+    <p>IRS lookup tools, 990 analysis methodology, state registry directory, court record searching (PACER, RECAP, CourtListener), complaint filing procedures, watchdog organizations, 7-step investigation workflow.</p>
+  </div>
+</div>
+
+<div class="part-header"><h2>Part III: Evaluation (Trustless Journalism Protocol)</h2></div>
+<div class="chapter-grid">
+  <div class="chapter-card">
+    <a href="11-mhees-evaluation.html">Chapter 11: MHEES Source Evaluation</a>
+    <p>All 47 findings coded on six axes (P-R&dagger;-C-I&dagger;-D-F). 72% rated HIGH confidence. Weakest links identified for remediation. Full justification for every judgment-axis rating.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="12-adversarial-review.html">Chapter 12: Adversarial Review</a>
+    <p>Twelve counter-arguments: 1 critical (base rate / false positive unknown), 4 serious (survivorship bias, Benford's validity, overhead myth, median loss discrepancy), 5 moderate, 2 minor. Strongest arguments the framework survives and those it must address.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="13-pattern-analysis.html">Chapter 13: Pattern Analysis</a>
+    <p>Twelve cross-case patterns: enforcement lag as structural feature, GIK laundering pipeline, governance-fraud isomorphism, vendor pass-through as universal mechanism, journalism substitution effect, cancer charity cluster, missing denominator problem.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="14-scoop-analysis.html">Chapter 14: Scoop Analysis</a>
+    <p>Novelty ratings for each finding. 4 NOVEL, 4 UNDERREPORTED, 2 KNOWN. Strongest lede: enforcement vacuum + opioid settlement hook. Publication targets: RCI grant, MindSite News, IRE Journal, Memory Hole.</p>
+  </div>
+</div>
+
+<div class="part-header"><h2>Part IV: Reference</h2></div>
+<div class="chapter-grid">
+  <div class="chapter-card">
+    <a href="15-sources.html">Chapter 15: Sources &amp; Bibliography</a>
+    <p>30+ sources with reliability ratings, research gaps, and recommended follow-ups. IRS, GAO, DOJ, FTC, state AG, ProPublica, ACFE, academic, and watchdog sources.</p>
+  </div>
+  <div class="chapter-card">
+    <a href="16-data-sources.html">Chapter 16: Data Sources &amp; APIs</a>
+    <p>Comprehensive catalog of 25+ datasets and API endpoints for nonprofit investigation. IRS bulk data, ProPublica API, USASpending, SAM.gov, OpenCorporates, state registries, and more.</p>
+  </div>
+</div>
+
+<hr style="margin-top: 3rem;">
+<p style="font-size: 0.8rem; color: #888;">
+  Produced under the Trustless Journalism Protocol. Every factual claim is MHEES-coded. Counter-arguments are mandatory. Visible absences are documented. Source provenance is independently verifiable.
+</p>
+
+</div>
+</body>
+</html>

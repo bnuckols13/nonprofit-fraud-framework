@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Thresholds - Nonprofit Financial Forensics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: #1a1a2e; color: #e0e0e0; padding: 2rem 1.2rem;
+    overflow-y: auto; box-sizing: border-box; z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.9rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 950px; }
+  .threshold-card {
+    background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+    padding: 1.5rem; margin: 1.5rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .threshold-card h3 { margin-top: 0; color: #1a1a2e; }
+  .zone { display: inline-block; padding: 3px 10px; border-radius: 3px; font-size: 0.8rem; font-weight: 600; margin: 2px; }
+  .zone-green { background: #e8f5e9; color: #2e7d32; }
+  .zone-amber { background: #fff3e0; color: #e65100; }
+  .zone-red { background: #ffebee; color: #c62828; }
+  .formula { background: #f5f5f5; border-left: 3px solid #1a1a2e; padding: 0.8rem 1rem; margin: 0.8rem 0; font-family: 'Courier New', monospace; font-size: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #1a1a2e; color: #fff; padding: 0.6rem 0.5rem; text-align: left; }
+  td { padding: 0.5rem; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } }
+  @media (max-width: 768px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Nonprofit Forensics</h2>
+  <a href="index.html">Overview</a>
+  <div class="nav-section">Framework</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html" class="active">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+  <a href="06-sources.html">6. Sources &amp; Gaps</a>
+  <a href="07-pattern-analysis.html">7. Pattern Analysis</a>
+</nav>
+
+<div class="main-content">
+  <div class="doc-meta">
+    <strong>Chapter 3: Quantitative Thresholds &amp; Benchmarks</strong><br>
+    Nonprofit Financial Forensics Framework<br>
+    Generated: April 12, 2026 | v1.0
+  </div>
+
+  <h1>Quantitative Thresholds for Fraud Detection</h1>
+
+  <nav>
+    <h4>Table of Contents</h4>
+    <ul>
+      <li><a href="#program">1. Program Expense Ratio</a></li>
+      <li><a href="#fundraising">2. Fundraising Efficiency Ratio</a></li>
+      <li><a href="#ceo">3. CEO Compensation Ratio</a></li>
+      <li><a href="#revenue">4. Revenue Concentration</a></li>
+      <li><a href="#working-capital">5. Working Capital Ratio</a></li>
+      <li><a href="#growth">6. Growth Rate Anomalies</a></li>
+      <li><a href="#yoy">7. Year-over-Year Variance</a></li>
+      <li><a href="#benford">8. Benford's Law Conformity</a></li>
+      <li><a href="#composite">9. Composite Risk Score</a></li>
+    </ul>
+  </nav>
+
+  <blockquote>
+    No single ratio proves fraud. Fraud hides in the gaps between ratios. A legitimate small nonprofit with high overhead may score worse than a sophisticated sham charity that has learned to manage its reported numbers. Use these thresholds as screening tools that identify organizations warranting deeper investigation, not as verdicts.
+  </blockquote>
+
+  <!-- 1 -->
+  <div class="threshold-card" id="program">
+    <h3>1. Program Expense Ratio</h3>
+    <div class="formula">Program Expense Ratio = Part IX, Col B (Program) / Part IX, Line 25, Col A (Total Expenses)</div>
+
+    <h4>Thresholds</h4>
+    <table>
+      <thead><tr><th>Zone</th><th>Range</th><th>Interpretation</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-green">Normal</span></td><td>65%+</td><td>BBB Wise Giving Alliance standard. Charity Navigator gives full credit at 70%+.</td><td>BBB WGA; Charity Navigator</td></tr>
+        <tr><td><span class="zone zone-amber">Scrutiny</span></td><td>33-65%</td><td>Below peer norms for most sectors. May reflect startup phase, legitimate infrastructure investment, or expense misclassification. Requires explanation.</td><td>IRS guidance; sector benchmarks</td></tr>
+        <tr><td><span class="zone zone-red">Probable Fraud</span></td><td>&lt;33%</td><td>Two-thirds of every dollar goes to overhead or fundraising. At this level, the organization's primary function is self-perpetuation, not mission delivery. Cancer Fund of America operated below 3%.</td><td>FTC enforcement; CharityWatch</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Sector Benchmarks</h4>
+    <table>
+      <thead><tr><th>Sector</th><th>Typical Program %</th><th>Typical Admin %</th><th>Typical Fundraising %</th></tr></thead>
+      <tbody>
+        <tr><td>Health</td><td>85%</td><td>7%</td><td>8%</td></tr>
+        <tr><td>Education &amp; Research</td><td>80%</td><td>10%</td><td>10%</td></tr>
+        <tr><td>Environmental / Animal Welfare</td><td>78%</td><td>12%</td><td>10%</td></tr>
+        <tr><td>Human Services</td><td>75%</td><td>12%</td><td>13%</td></tr>
+        <tr><td>Arts &amp; Culture</td><td>70%</td><td>15%</td><td>15%</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Caveat: The GIK Distortion</h4>
+    <p>An organization reporting a 90% program ratio may be manufacturing it through inflated gifts-in-kind. Always check Schedule M. If GIK constitutes >50% of reported program expenses, recalculate the program ratio using cash expenses only.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="threshold-card" id="fundraising">
+    <h3>2. Fundraising Efficiency Ratio</h3>
+    <div class="formula">Fundraising Efficiency = Part IX, Col C (Fundraising) / Part I, Line 8 (Total Contributions)</div>
+    <p>Alternatively, examine Schedule G: Net to charity / Gross receipts from professional fundraising.</p>
+
+    <table>
+      <thead><tr><th>Zone</th><th>Range</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-green">Efficient</span></td><td>&lt;$0.25 per $1 raised</td><td>Organization raises money efficiently. Cost per dollar under $0.25.</td></tr>
+        <tr><td><span class="zone zone-amber">Elevated</span></td><td>$0.25 - $0.50</td><td>May reflect startup costs, capital campaign, or expensive donor acquisition. Requires explanation.</td></tr>
+        <tr><td><span class="zone zone-red">Fraudulent</span></td><td>&gt;$0.50</td><td>More than half of every donated dollar goes to raising the next dollar. At $0.80+, this is a telemarketing mill or sham operation.</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Schedule G Test</h4>
+    <p>When Schedule G Part I is present, calculate the percentage retained by each professional fundraiser. Industry norms for legitimate telemarketing are 40-60% retention. At 80%+ retention by the solicitor, the charity exists to feed the telemarketing firm, not serve its mission. The FTC has successfully prosecuted at this threshold in Cancer Fund of America (80%+), Women's Cancer Fund (99%+), and related cases.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="threshold-card" id="ceo">
+    <h3>3. CEO / Executive Director Compensation Ratio</h3>
+    <div class="formula">CEO Comp Ratio = Part VII, Col D+E+F (Total CEO compensation) / Part IX, Line 25, Col A (Total Expenses)</div>
+
+    <table>
+      <thead><tr><th>Zone</th><th>Budget Size</th><th>Threshold</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-green">Normal</span></td><td>&lt;$1M</td><td>&lt;10%</td><td>Small organizations naturally have higher CEO-to-budget ratios</td></tr>
+        <tr><td><span class="zone zone-green">Normal</span></td><td>$1M - $5M</td><td>&lt;5%</td><td>Typical range for mid-size nonprofits</td></tr>
+        <tr><td><span class="zone zone-green">Normal</span></td><td>$5M - $50M</td><td>&lt;3%</td><td>Expected for larger organizations</td></tr>
+        <tr><td><span class="zone zone-green">Normal</span></td><td>$50M+</td><td>&lt;1%</td><td>Large organizations should have low CEO-to-expense ratios</td></tr>
+        <tr><td><span class="zone zone-amber">Scrutiny</span></td><td>Any</td><td>2x sector median</td><td>Compensation exceeding twice the median for comparable organizations in size, sector, and geography</td></tr>
+        <tr><td><span class="zone zone-red">Investigation</span></td><td>Any</td><td>3x sector median</td><td>Requires documented comparability analysis. Absent documentation, presumption of excess benefit transaction.</td></tr>
+      </tbody>
+    </table>
+
+    <h4>IRS Rebuttable Presumption Test</h4>
+    <p>Compensation is presumed reasonable if three conditions are met: (1) approved by an independent body (no interested persons participating), (2) the body relied on comparable data from similar organizations, and (3) the body documented its deliberation and the basis for its decision concurrently. When any condition is absent, the burden shifts to the organization to prove reasonableness.</p>
+
+    <h4>Typical Compensation Ranges (2024 data)</h4>
+    <table>
+      <thead><tr><th>Budget Size</th><th>Typical CEO/ED Range</th></tr></thead>
+      <tbody>
+        <tr><td>&lt;$1M</td><td>$40,000 - $80,000</td></tr>
+        <tr><td>$1M - $10M</td><td>$80,000 - $200,000</td></tr>
+        <tr><td>$10M - $100M</td><td>$150,000 - $500,000</td></tr>
+        <tr><td>$100M+</td><td>$300,000 - $1,000,000+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4 -->
+  <div class="threshold-card" id="revenue">
+    <h3>4. Revenue Concentration</h3>
+    <div class="formula">Concentration Ratio = Largest single revenue source / Part I, Line 12 (Total Revenue)</div>
+
+    <table>
+      <thead><tr><th>Zone</th><th>Range</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-green">Diversified</span></td><td>&lt;25%</td><td>No single source dominates revenue. Healthy diversification.</td></tr>
+        <tr><td><span class="zone zone-amber">Concentrated</span></td><td>25-50%</td><td>Significant dependence on one source. Vulnerability to donor control.</td></tr>
+        <tr><td><span class="zone zone-red">Captured</span></td><td>&gt;50%</td><td>Organization may function as a pass-through or vehicle for a single donor's agenda. Cross-check against Schedule A public support test.</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Public Support Test Interaction</h4>
+    <p>Organizations relying on a single donor for >50% of revenue will struggle to meet the 33% public support test on Schedule A. If they pass using the "facts and circumstances" test (10% floor), the organization is operating on the margin of its public charity classification. This creates conditions for reclassification and should prompt investigation of whether the donor controls the organization's operations.</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="threshold-card" id="working-capital">
+    <h3>5. Working Capital Ratio</h3>
+    <div class="formula">Working Capital Ratio = (Part X, Line 1 [Cash] + Line 2-6 [Current Assets]) / (Monthly Operating Expenses)</div>
+    <p>Express as "months of reserves."</p>
+
+    <table>
+      <thead><tr><th>Zone</th><th>Range</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-red">Distress</span></td><td>&lt;2 months</td><td>Organization cannot meet near-term obligations. Increases pressure for fraud (the "pressure" element of the fraud triangle). Cash less than 1/6 of annual expenses.</td></tr>
+        <tr><td><span class="zone zone-green">Adequate</span></td><td>3-6 months</td><td>Healthy operating reserves. The generally recommended range.</td></tr>
+        <tr><td><span class="zone zone-amber">Excessive</span></td><td>&gt;24 months</td><td>Hoarding, potential endowment concealment, or organization not spending on its mission. Donors and regulators may question whether the organization is fulfilling its exempt purpose.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 6 -->
+  <div class="threshold-card" id="growth">
+    <h3>6. Growth Rate Anomalies</h3>
+    <div class="formula">Revenue Growth Rate = (Current Year Revenue - Prior Year Revenue) / Prior Year Revenue</div>
+    <div class="formula">Expense Growth Rate = (Current Year Expenses - Prior Year Expenses) / Prior Year Expenses</div>
+
+    <table>
+      <thead><tr><th>Zone</th><th>Indicator</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-amber">Divergence</span></td><td>Revenue growth >20% while expenses flat, or vice versa</td><td>Significant divergence between revenue and expense growth suggests manipulation of either revenue recognition or expense timing</td></tr>
+        <tr><td><span class="zone zone-red">Spike</span></td><td>Revenue or expense increase >50% YoY</td><td>Requires explanation. May reflect legitimate growth (large grant), but could indicate fabricated revenue, GIK inflation, or one-time insider transactions</td></tr>
+        <tr><td><span class="zone zone-red">Asymmetric</span></td><td>Revenue declining while compensation increasing</td><td>Insiders may be extracting value from a declining organization. Classic endgame pattern.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 7 -->
+  <div class="threshold-card" id="yoy">
+    <h3>7. Year-over-Year Variance Thresholds</h3>
+    <p>Compare every major line item against its prior-year value. The following variance thresholds flag items for investigation.</p>
+
+    <table>
+      <thead><tr><th>Line Item</th><th>Normal Variance</th><th>Investigate If</th></tr></thead>
+      <tbody>
+        <tr><td>Total revenue (Line 12)</td><td>+/- 15%</td><td>&gt;25% change without documented cause</td></tr>
+        <tr><td>Total contributions (Line 8)</td><td>+/- 20%</td><td>&gt;30% change, especially if driven by GIK</td></tr>
+        <tr><td>Professional fundraising fees (Line 16a)</td><td>+/- 10%</td><td>&gt;20% increase or new appearance</td></tr>
+        <tr><td>Salaries/wages (Part IX, Lines 5-10)</td><td>+/- 10%</td><td>&gt;15% increase without headcount explanation</td></tr>
+        <tr><td>Officer compensation (Part IX, Line 5)</td><td>+/- 10%</td><td>&gt;15% increase; any increase without documented comparability review</td></tr>
+        <tr><td>Travel (Part IX, Line 17)</td><td>+/- 15%</td><td>&gt;30% increase, especially if all allocated to "Program"</td></tr>
+        <tr><td>Other expenses (Part IX, Line 24e)</td><td>+/- 15%</td><td>&gt;25% change or appearance of large new "Other" categories</td></tr>
+        <tr><td>Cash (Part X, Line 1)</td><td>+/- 20%</td><td>&gt;40% decline without corresponding program investment</td></tr>
+        <tr><td>Net assets (Part X, Lines 27-29)</td><td>+/- 15%</td><td>&gt;25% decline in total net assets; any decline in permanently restricted</td></tr>
+        <tr><td>Program expense ratio</td><td>+/- 3 points</td><td>&gt;5 point swing in either direction without structural change</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8 -->
+  <div class="threshold-card" id="benford">
+    <h3>8. Benford's Law Conformity Testing</h3>
+    <p>Benford's Law predicts the frequency distribution of leading digits in naturally occurring numerical data. Financial data that significantly deviates from Benford's distribution may contain fabricated entries.</p>
+
+    <div class="formula">Expected First-Digit Frequency: P(d) = log10(1 + 1/d) for d = 1,2,...,9</div>
+
+    <h4>Expected vs. Suspicious Distributions</h4>
+    <table>
+      <thead><tr><th>Digit</th><th>Expected %</th><th>Suspicious If</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>30.1%</td><td>&lt;25% or &gt;35%</td></tr>
+        <tr><td>2</td><td>17.6%</td><td>&lt;13% or &gt;22%</td></tr>
+        <tr><td>3</td><td>12.5%</td><td>&lt;9% or &gt;16%</td></tr>
+        <tr><td>4</td><td>9.7%</td><td>&lt;7% or &gt;13%</td></tr>
+        <tr><td>5</td><td>7.9%</td><td>&lt;5% or &gt;11%</td></tr>
+        <tr><td>6</td><td>6.7%</td><td>&lt;4% or &gt;10%</td></tr>
+        <tr><td>7</td><td>5.8%</td><td>&lt;3% or &gt;9%</td></tr>
+        <tr><td>8</td><td>5.1%</td><td>&lt;3% or &gt;8%</td></tr>
+        <tr><td>9</td><td>4.6%</td><td>&lt;2% or &gt;8%</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Application</h4>
+    <ul>
+      <li>Apply to general ledger journal entries, check amounts, invoice amounts, and expense reimbursements</li>
+      <li>First-two-digit analysis is more sensitive than first-digit alone for detecting threshold manipulation (e.g., entries clustered just below $5,000 approval thresholds, as in the HealthSouth case)</li>
+      <li>Requires a minimum of ~300 data points for statistical reliability</li>
+      <li>Use MAD (Mean Absolute Deviation), Z-statistics, and Chi-square tests to quantify conformity</li>
+      <li>72% of confirmed fraud cases show significant deviations from Benford's distribution</li>
+    </ul>
+
+    <h4>Statistical Tests</h4>
+    <table>
+      <thead><tr><th>Test</th><th>Conforming</th><th>Marginally Conforming</th><th>Non-Conforming</th></tr></thead>
+      <tbody>
+        <tr><td>MAD (first digit)</td><td>&lt;0.006</td><td>0.006 - 0.012</td><td>&gt;0.012</td></tr>
+        <tr><td>MAD (first two digits)</td><td>&lt;0.0012</td><td>0.0012 - 0.0018</td><td>&gt;0.0018</td></tr>
+        <tr><td>Chi-square (first digit, df=8)</td><td>&lt;15.51</td><td>15.51 - 20.09</td><td>&gt;20.09 (p&lt;0.01)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMPOSITE -->
+  <div class="threshold-card" id="composite">
+    <h3>9. Composite Fraud Risk Score</h3>
+    <p>No single indicator proves fraud. The following scoring model combines multiple indicators into a composite risk assessment. Each factor receives a weighted score; the total determines the investigation priority.</p>
+
+    <table>
+      <thead><tr><th>Factor</th><th>Weight</th><th>Score 0 (Low Risk)</th><th>Score 1 (Elevated)</th><th>Score 2 (High Risk)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Program expense ratio</td><td>3</td>
+          <td>65%+</td><td>33-65%</td><td>&lt;33%</td>
+        </tr>
+        <tr>
+          <td>Fundraising efficiency</td><td>3</td>
+          <td>&lt;$0.25/$1</td><td>$0.25-0.50/$1</td><td>&gt;$0.50/$1</td>
+        </tr>
+        <tr>
+          <td>CEO comp ratio (budget-adjusted)</td><td>2</td>
+          <td>Within sector norms</td><td>1.5-2x sector median</td><td>&gt;2x sector median</td>
+        </tr>
+        <tr>
+          <td>Schedule L entries</td><td>3</td>
+          <td>None</td><td>Business transactions only</td><td>Excess benefit or loans</td>
+        </tr>
+        <tr>
+          <td>Governance failures (Part VI)</td><td>2</td>
+          <td>0-1 "No" answers</td><td>2-3 "No" answers</td><td>4+ "No" answers</td>
+        </tr>
+        <tr>
+          <td>Revenue concentration</td><td>1</td>
+          <td>&lt;25%</td><td>25-50%</td><td>&gt;50%</td>
+        </tr>
+        <tr>
+          <td>YoY variance anomalies</td><td>2</td>
+          <td>0-1 flags</td><td>2-3 flags</td><td>4+ flags</td>
+        </tr>
+        <tr>
+          <td>Related organizations (Sched R)</td><td>2</td>
+          <td>None or clearly independent</td><td>1-2 with overlapping governance</td><td>3+ with circular transactions</td>
+        </tr>
+        <tr>
+          <td>GIK concentration</td><td>2</td>
+          <td>GIK &lt;25% of revenue</td><td>GIK 25-50%</td><td>GIK &gt;50%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>Scoring Interpretation</h4>
+    <table>
+      <thead><tr><th>Total Weighted Score</th><th>Risk Level</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="zone zone-green">0-8</span></td><td>Low</td><td>Standard monitoring. Review at next annual filing.</td></tr>
+        <tr><td><span class="zone zone-amber">9-18</span></td><td>Moderate</td><td>Enhanced review. Pull 3-5 years of 990s for trend analysis. Compare to peer organizations. Request audited financial statements.</td></tr>
+        <tr><td><span class="zone zone-red">19-30</span></td><td>High</td><td>Full forensic investigation warranted. Obtain bank records, vendor files, payroll records. Consider state AG referral.</td></tr>
+        <tr><td><span class="zone zone-red">31-40</span></td><td>Critical</td><td>Presumptive fraud. Immediate engagement with enforcement authorities (IRS EO Examinations, state AG charitable trust division, FTC if solicitation fraud).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

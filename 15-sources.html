@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sources &amp; Gaps - Nonprofit Financial Forensics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .nav-sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: #1a1a2e; color: #e0e0e0; padding: 2rem 1.2rem;
+    overflow-y: auto; box-sizing: border-box; z-index: 100;
+  }
+  .nav-sidebar h2 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #333; }
+  .nav-sidebar a { display: block; color: #aaa; text-decoration: none; padding: 0.4rem 0; font-size: 0.9rem; line-height: 1.4; transition: color 0.2s; }
+  .nav-sidebar a:hover { color: #fff; }
+  .nav-sidebar a.active { color: #4fc3f7; font-weight: 600; }
+  .nav-sidebar .nav-section { margin-top: 1.2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+  .main-content { margin-left: 300px; padding: 2rem 3rem; max-width: 950px; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+  th { background: #1a1a2e; color: #fff; padding: 0.6rem 0.5rem; text-align: left; font-size: 0.8rem; }
+  td { padding: 0.5rem; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .gap-item { background: #fff3e0; border-left: 4px solid #ff9800; padding: 0.8rem 1rem; margin: 0.8rem 0; font-size: 0.9rem; }
+  .followup-item { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 0.8rem 1rem; margin: 0.8rem 0; font-size: 0.9rem; }
+  a { color: #1565c0; }
+  @media print { .nav-sidebar { display: none; } .main-content { margin-left: 0; } }
+  @media (max-width: 768px) { .nav-sidebar { display: none; } .main-content { margin-left: 0; padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav-sidebar">
+  <h2>Nonprofit Forensics</h2>
+  <a href="index.html">Overview</a>
+  <div class="nav-section">Framework</div>
+  <a href="01-fraud-typology.html">1. Fraud Typology</a>
+  <a href="02-990-red-flag-matrix.html">2. 990 Red Flag Matrix</a>
+  <a href="03-quantitative-thresholds.html">3. Quantitative Thresholds</a>
+  <a href="04-case-studies.html">4. Case Studies</a>
+  <a href="05-forensic-methodology.html">5. Forensic Methodology</a>
+  <a href="06-sources.html" class="active">6. Sources &amp; Gaps</a>
+  <a href="07-pattern-analysis.html">7. Pattern Analysis</a>
+</nav>
+
+<div class="main-content">
+  <div class="doc-meta">
+    <strong>Chapter 6: Sources, Gaps, &amp; Recommended Follow-ups</strong><br>
+    Nonprofit Financial Forensics Framework<br>
+    Generated: April 12, 2026 | v1.0
+  </div>
+
+  <h1>Sources Consulted</h1>
+
+  <h2>Government &amp; Regulatory Sources</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.ftc.gov/node/44537">FTC Press Release: Cancer Fund of America (2015)</a></td>
+        <td>Enforcement action</td><td>A</td>
+        <td>Primary source for CFA case. $187M fraud. Details on fundraiser retention rates and GIK falsification.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/122-3005-x150042-cancer-fund-america-inc">FTC Case File: Cancer Fund of America</a></td>
+        <td>Legal filings</td><td>A</td>
+        <td>Full complaint, consent orders, and settlement documents.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-states-settle-claims-against-two-entities-claiming-be-cancer-charities-orders-require-entities">FTC Settlement: Cancer Charities Dissolution (2016)</a></td>
+        <td>Enforcement action</td><td>A</td>
+        <td>Settlement requiring dissolution and permanent ban.</td>
+      </tr>
+      <tr>
+        <td><a href="https://ag.ny.gov/press-release/2019/ag-james-secures-court-order-against-donald-j-trump-trump-children-and-trump">NY AG: Trump Foundation Court Order (2019)</a></td>
+        <td>Enforcement action</td><td>A</td>
+        <td>$2M damages. Self-dealing, political coordination, false 990 attestations. Foundation dissolved.</td>
+      </tr>
+      <tr>
+        <td><a href="https://ag.ny.gov/press-release/2024/attorney-general-james-wins-trial-against-nra-and-wayne-lapierre">NY AG: NRA/LaPierre Trial Verdict (2024)</a></td>
+        <td>Enforcement action</td><td>A</td>
+        <td>$5.4M damages. LaPierre banned 10 years. Fiduciary duty violations. Vendor pass-through scheme.</td>
+      </tr>
+      <tr>
+        <td><a href="https://ag.ny.gov/sites/default/files/final_nra_summons_complaint_08.06.20.pdf">NY AG: NRA Complaint (2020)</a></td>
+        <td>Legal filing</td><td>A</td>
+        <td>164-page complaint detailing NRA financial misconduct.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.irs.gov/charities-non-profits/charitable-organizations/intermediate-sanctions-excess-benefit-transactions">IRS: Intermediate Sanctions / Excess Benefit Transactions</a></td>
+        <td>Regulatory guidance</td><td>A</td>
+        <td>IRC Section 4958. Definition and examples of excess benefit transactions.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.irs.gov/instructions/i990sl">IRS: Schedule L Instructions (2024)</a></td>
+        <td>Regulatory guidance</td><td>A</td>
+        <td>Reporting requirements for transactions with interested persons.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.irs.gov/instructions/i990sj">IRS: Schedule J Instructions (2024)</a></td>
+        <td>Regulatory guidance</td><td>A</td>
+        <td>Compensation reporting requirements including first-class travel and tax indemnification.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-annual-reporting-requirements-form-990-schedules-a-and-b-public-charity-support-test">IRS: Public Charity Support Test</a></td>
+        <td>Regulatory guidance</td><td>A</td>
+        <td>33% public support threshold. Excess contributor calculation methodology.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.law.cornell.edu/cfr/text/26/53.4958-4">26 CFR 53.4958-4: Excess Benefit Transaction Definition</a></td>
+        <td>Federal regulation</td><td>A</td>
+        <td>Full regulatory text defining excess benefit transactions.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.grants.gov/learn-grants/grant-fraud">Grants.gov: Grant Fraud</a></td>
+        <td>Government guidance</td><td>A</td>
+        <td>Federal grant fraud indicators and reporting mechanisms.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Professional &amp; Academic Sources</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.acfe.com/about-the-acfe/newsroom-for-media/press-releases/press-release-detail?s=2024-Report-to-the-Nations">ACFE: 2024 Report to the Nations</a></td>
+        <td>Research report</td><td>A</td>
+        <td>Median nonprofit fraud loss $76K. 43% detected by tips. 5% of revenue lost to fraud. Asset misappropriation = 89% of cases.</td>
+      </tr>
+      <tr>
+        <td><a href="http://web.nacva.com/JFIA/Issues/JFIA-2020-No2-6.pdf">Journal of Forensic and Investigative Accounting, Vol. 12</a></td>
+        <td>Academic journal</td><td>A</td>
+        <td>Peer-reviewed research on nonprofit fraud detection.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.journalofaccountancy.com/issues/2022/sep/using-benfords-law-reveal-journal-entry-irregularities/">Journal of Accountancy: Benford's Law for Journal Entry Testing (2022)</a></td>
+        <td>Professional article</td><td>A</td>
+        <td>Practical application of Benford's Law to detect fabricated journal entries. MAD and Chi-square thresholds.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.journalofaccountancy.com/issues/2026/apr/how-to-protect-nonprofits-from-hidden-fraud-risks/">Journal of Accountancy: Protecting Nonprofits from Hidden Fraud (2026)</a></td>
+        <td>Professional article</td><td>A</td>
+        <td>Current fraud risk landscape. Median loss $76K per ACFE 2024. Vendor management controls.</td>
+      </tr>
+      <tr>
+        <td><a href="https://capincrouse.com/what-is-forensic-accounting/">CapinCrouse: Forensic Accounting for Nonprofits</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Overview of forensic accounting methods applied to nonprofit context.</td>
+      </tr>
+      <tr>
+        <td><a href="https://hovlandforensic.com/non-profit-organization-fraud/">Hovland Forensic: Nonprofit Fraud</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Fraud types, behavioral red flags, genogram methodology.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.venable.com/insights/publications/2021/10/fraud-theft-and-embezzlement-in-nonprofit">Venable LLP: Fraud in Nonprofit Organizations</a></td>
+        <td>Legal analysis</td><td>B</td>
+        <td>Legal framework for investigating and responding to nonprofit fraud.</td>
+      </tr>
+      <tr>
+        <td><a href="https://nonprofitquarterly.org/part-ix-outer-space-dysfunctional-expense-frame-form-990-encourages/">Nonprofit Quarterly: Part IX Dysfunction</a></td>
+        <td>Analysis</td><td>B</td>
+        <td>Structural critique of Part IX functional expense framework. "Nonprofit Starvation Cycle" analysis.</td>
+      </tr>
+      <tr>
+        <td><a href="https://business.fau.edu/centers/center-for-forensic-accounting/public-resources-on-fraud/fraud-in-businesses-and-non-profits/non-profits-fraud/">FAU Center for Forensic Accounting: Nonprofit Fraud</a></td>
+        <td>Academic resource</td><td>B</td>
+        <td>$40B annual sector losses. Fraud triangle application. Cryptocurrency donation risks.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Investigative &amp; Watchdog Sources</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://blog.charitywatch.org/costly-and-continuous-kars4kids-ads-disguise-charity39s-real-purpose/">CharityWatch: Kars4Kids Analysis</a></td>
+        <td>Watchdog report</td><td>B</td>
+        <td>Detailed analysis of Kars4Kids/Oorah pass-through structure.</td>
+      </tr>
+      <tr>
+        <td><a href="https://blog.charitywatch.org/wounded-warrior-project-cbs-news-investigation/">CharityWatch: Wounded Warrior Project Analysis</a></td>
+        <td>Watchdog report</td><td>B</td>
+        <td>Independent recalculation of WWP program expense ratio.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.cbsnews.com/news/cbs-news-investigates-wounded-warrior-project-spending/">CBS News: Wounded Warrior Project Investigation (2016)</a></td>
+        <td>Investigative journalism</td><td>B</td>
+        <td>$26M conference spending. 40-50% overhead. Led to CEO/COO firing.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.fplglaw.com/insights/recent-takedowns-of-multi-state-charity-fraud-schemes/">FPLG: Recent Charity Fraud Takedowns</a></td>
+        <td>Legal analysis</td><td>B</td>
+        <td>Cancer Fund of America, Women's Cancer Fund, and other multi-state enforcement actions. Financial amounts and outcomes.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.charitycompliancesolutions.com/gifts-kind-potentials-fraud">Charity Compliance Solutions: GIK Fraud Potential</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Mechanisms for GIK valuation fraud. Pharmaceutical GIK inflation.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.classaction.org/news/kars4kids-lawsuit-accuses-charity-of-using-deceptive-ads-to-solicit-donations-for-misrepresented-purposes">ClassAction.org: Kars4Kids Lawsuit (2024)</a></td>
+        <td>Legal filing analysis</td><td>B</td>
+        <td>Class action allegations. Donor deception scheme details.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Industry Benchmark Sources</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.councilofnonprofits.org/running-nonprofit/governance-leadership/executive-compensation">National Council of Nonprofits: Executive Compensation</a></td>
+        <td>Industry guidance</td><td>A</td>
+        <td>IRS rebuttable presumption of reasonableness test. Comparability methodology.</td>
+      </tr>
+      <tr>
+        <td><a href="https://warrenaverett.com/insights/nonprofit-ratios/">Warren Averett: Nonprofit Ratios</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Key financial ratios and sector benchmarks.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.pbmares.com/the-importance-of-the-program-expense-ratio-for-nonprofits/">PBMares: Program Expense Ratio</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Sector-specific program expense benchmarks. 70% Charity Navigator threshold.</td>
+      </tr>
+      <tr>
+        <td><a href="https://analytics.excellenceingiving.com/2021-2022-nonprofit-ceo-compensation-study/">Excellence in Giving: CEO Compensation Study (2021-2022)</a></td>
+        <td>Research report</td><td>B</td>
+        <td>Compensation data by budget size and sector.</td>
+      </tr>
+      <tr>
+        <td><a href="https://candid.org/nonprofit-compensation-report/">Candid: Nonprofit Compensation Report</a></td>
+        <td>Research report</td><td>A</td>
+        <td>Comprehensive compensation data from 990 filings.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Forensic Technique Sources</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Type</th><th>Reliability</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.aprio.com/insights-events/unmasking-ghost-employees-ins-article/">Aprio: Ghost Employee Detection</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>18-month median scheme duration. $50K median loss. SSN validation techniques.</td>
+      </tr>
+      <tr>
+        <td><a href="https://moorecolson.com/news-insights/the-cost-of-the-unseen-tightening-controls-on-ghost-employees-and-vendor-fraud/">Moore Colson: Ghost Employees and Vendor Fraud</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Vendor address cross-referencing. Bank account matching.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.acfe.com/fraud-resources/shell-companies">ACFE: Shell Company Detection</a></td>
+        <td>Professional guidance</td><td>A</td>
+        <td>Network mapping. Internet presence verification. Corporate registry cross-check.</td>
+      </tr>
+      <tr>
+        <td><a href="https://legalclarity.org/a-step-by-step-guide-to-forensic-accounting-investigation/">LegalClarity: Forensic Investigation Guide</a></td>
+        <td>Professional guidance</td><td>B</td>
+        <td>Step-by-step forensic methodology. Report structure.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h1>Gaps</h1>
+
+  <div class="gap-item">
+    <strong>IRS enforcement data:</strong> The IRS does not publish comprehensive data on nonprofit revocations for cause, intermediate sanctions imposed, or excess benefit transaction determinations. Without this data, it is impossible to calculate the false-positive rate for any screening methodology.
+  </div>
+
+  <div class="gap-item">
+    <strong>Schedule B contributor data:</strong> Schedule B (contributor lists) is not publicly available, making it impossible to verify revenue concentration or identify pass-through donor structures without subpoena power or voluntary disclosure.
+  </div>
+
+  <div class="gap-item">
+    <strong>Validated quantitative thresholds:</strong> No peer-reviewed study has validated specific ratio thresholds as statistically significant fraud predictors in the nonprofit sector. The thresholds in Chapter 3 draw from practitioner consensus, enforcement patterns, and watchdog standards, but lack formal validation against a dataset of confirmed fraud vs. non-fraud organizations.
+  </div>
+
+  <div class="gap-item">
+    <strong>GIK valuation audit data:</strong> There is no systematic study of how frequently GIK valuations on Schedule M are audited or challenged by the IRS. The Cancer Fund of America case suggests minimal IRS scrutiny of GIK valuations, but the extent of this enforcement gap is undocumented.
+  </div>
+
+  <div class="gap-item">
+    <strong>State AG enforcement data:</strong> No comprehensive database exists of state attorney general enforcement actions against nonprofits across all 50 states. Actions are published state-by-state, making systematic analysis difficult.
+  </div>
+
+  <div class="gap-item">
+    <strong>Fiscal sponsorship abuse prevalence:</strong> No quantitative data exists on the prevalence of fiscal sponsorship abuse. The fraud type is documented in practitioner literature but has not been the subject of systematic enforcement action or academic study.
+  </div>
+
+  <div class="gap-item">
+    <strong>Benford's Law specificity for nonprofit data:</strong> While Benford's Law has been validated for general financial data, its specificity when applied to nonprofit general ledger data has not been independently validated. The 72% detection rate cited in the literature comes from mixed-sector studies.
+  </div>
+
+  <h1>Recommended Follow-ups</h1>
+
+  <div class="followup-item">
+    <strong>1. Build a Benford's Law baseline for nonprofit 990 data.</strong> Using IRS bulk 990 data (available on AWS S3), calculate Benford's Law conformity statistics for known-clean organizations to establish sector-specific baselines and false-positive rates.
+  </div>
+
+  <div class="followup-item">
+    <strong>2. Create an automated 990 screening tool.</strong> The composite risk score from Chapter 3 can be calculated programmatically from machine-readable 990 data. Building this as a screening tool would allow batch processing of entire nonprofit populations.
+  </div>
+
+  <div class="followup-item">
+    <strong>3. Map professional fundraiser networks.</strong> Using Schedule G data from bulk 990 filings, identify all professional fundraising firms and the charities they serve. Calculate retention rates for each firm. This would reveal telemarketing mill networks before FTC enforcement.
+  </div>
+
+  <div class="followup-item">
+    <strong>4. Cross-reference officer networks.</strong> Using Part VII data across all 990 filings, build a network graph of individuals serving as officers/directors of multiple organizations. Overlapping governance is the structural prerequisite for shell nonprofit networks.
+  </div>
+
+  <div class="followup-item">
+    <strong>5. Validate thresholds against enforcement outcomes.</strong> Obtain a dataset of nonprofits that have been subject to enforcement actions (IRS revocations, AG lawsuits, FTC complaints) and calculate all Chapter 3 ratios for each organization in the years preceding enforcement. This would provide empirical validation (or refutation) of the proposed thresholds.
+  </div>
+
+  <div class="followup-item">
+    <strong>6. Examine the GIK-to-program-ratio pipeline.</strong> Identify all organizations where GIK constitutes >50% of reported program expenses and Schedule M is filed. Recalculate program expense ratios using cash-only methodology. This would quantify the scope of GIK-based program ratio inflation across the sector.
+  </div>
+
+  <div class="followup-item">
+    <strong>7. State AG report compilation.</strong> Systematically collect and catalog all state attorney general enforcement actions against nonprofits from 2010-2025. Create a searchable database with fraud type classifications, enabling cross-state pattern analysis.
+  </div>
+
+  <div class="followup-item">
+    <strong>8. Apply this framework to a specific target.</strong> Select a nonprofit organization and run the full Phase 1 screening from Chapter 5 using publicly available 990 data. Document the process, findings, and any refinements to the methodology suggested by practical application.
+  </div>
+
+</div>
+</body>
+</html>
